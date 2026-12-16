@@ -4,183 +4,153 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Exposición Interactiva (10 Diapositivas) — Redes II | Distribuidora Mayorista</title>
-  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
-  <style>
-    @keyframes dashFlow { to { stroke-dashoffset: -24; } }
-    .flow-active { stroke-dasharray: 8 4; animation: dashFlow 0.7s linear infinite; }
-    .slide-view { display: none; }
-    .slide-view.active { display: block; animation: fadeIn 0.22s ease-out; }
-    @keyframes fadeIn { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
-    .dot-active { background: var(--primary) !important; color: var(--primary-foreground) !important; border-color: var(--primary) !important; }
-    .dev-click { cursor: pointer; transition: opacity 0.15s ease, filter 0.15s ease; }
-    .dev-click:hover { filter: drop-shadow(0 0 6px var(--primary)); }
-  </style>
+  <link rel="stylesheet" href="./styles.css" />
 </head>
-<body class="bg-[var(--background)] text-[var(--foreground)] antialiased p-0 m-0">
-  <div class="max-w-6xl mx-auto p-3 sm:p-4 space-y-3 min-w-0">
+<body>
+  <div class="container">
 
-    <!-- Top Presenter Controls -->
-    <div class="bg-[var(--card)] border border-[var(--border)] rounded-xl px-3.5 py-2.5 flex flex-wrap items-center justify-between gap-2">
-      <div class="flex items-center gap-2">
-        <button onclick="prevSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-85">← Anterior</button>
-        <span id="slideCounter" class="text-xs font-bold px-2.5 py-1 rounded bg-[var(--background)] border border-[var(--border)] font-mono">1 / 10</span>
-        <button onclick="nextSlide()" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">Siguiente →</button>
+    <!-- Barra Superior de Exposición -->
+    <div class="topbar">
+      <div class="controls-group">
+        <button onclick="prevSlide()" class="btn">← Anterior</button>
+        <span id="slideCounter" class="badge-mono">1 / 10</span>
+        <button onclick="nextSlide()" class="btn btn-primary">Siguiente →</button>
       </div>
 
-      <!-- 10 Slide Quick Pills -->
-      <div class="flex gap-1 overflow-x-auto whitespace-nowrap py-0.5" id="slideDots"></div>
+      <div class="dots-bar" id="slideDots"></div>
 
-      <!-- 15-min Exposure Timer -->
-      <div class="flex items-center gap-2 text-xs">
-        <span id="timerDisplay" class="font-mono font-bold px-2 py-1 rounded bg-[var(--background)] border border-[var(--border)]">15:00</span>
-        <button onclick="toggleTimer()" id="timerBtn" class="px-2.5 py-1 rounded-lg font-semibold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">▶ Cronómetro</button>
+      <div class="controls-group">
+        <span id="timerDisplay" class="badge-mono">15:00</span>
+        <button onclick="toggleTimer()" id="timerBtn" class="btn">▶ Cronómetro</button>
+        <button onclick="toggleTheme()" id="themeBtn" class="btn">☀️ Modo Claro</button>
       </div>
     </div>
 
-    <!-- Progress Bar -->
-    <div class="w-full h-1.5 rounded-full bg-[var(--border)] overflow-hidden">
-      <div id="progressBar" class="h-full bg-[var(--primary)] transition-all duration-300" style="width: 10%;"></div>
+    <div class="progress-track">
+      <div id="progressBar" class="progress-fill" style="width: 10%;"></div>
     </div>
 
     <!-- ==================== SLIDE 1: PORTADA ==================== -->
-    <section id="slide-1" class="slide-view active bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-10 space-y-6">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-4">
-        <div class="text-xs font-bold uppercase tracking-wider text-[var(--primary)]">Universidad Nacional de Juliaca · Facultad de Ciencias de la Ingeniería · EPISS</div>
-        <span class="text-xs font-semibold px-3 py-1 rounded-full bg-[var(--secondary)] text-[var(--secondary-foreground)]">Trabajo Final Integrador — Redes II</span>
+    <section id="slide-1" class="slide-view active">
+      <div class="slide-header">
+        <div class="kicker">Universidad Nacional de Juliaca · Facultad de Ciencias de la Ingeniería · EPISS</div>
+        <span class="pill">Trabajo Final Integrador — Redes II</span>
       </div>
 
-      <div class="space-y-3 py-2">
-        <h1 class="text-2xl sm:text-4xl font-extrabold text-[var(--foreground)] leading-tight">
-          Arquitectura de Red Empresarial Multisede
-        </h1>
-        <p class="text-base sm:text-xl font-semibold text-[var(--primary)]">
-          Tema 03: Comercio — Distribuidora Mayorista de Consumo Masivo (Región Puno)
-        </p>
-        <p class="text-xs sm:text-sm text-[var(--muted-foreground)] max-w-3xl">
+      <div style="display:flex;flex-direction:column;gap:10px;padding:8px 0;">
+        <h1>Arquitectura de Red Empresarial Multisede</h1>
+        <div class="subtitle-lg">Tema 03: Comercio — Distribuidora Mayorista de Consumo Masivo (Región Puno)</div>
+        <p class="muted" style="max-width:820px;">
           Diseño HLD + LLD adaptado a la realidad económica, geográfica y operativa del corredor <strong>Juliaca ↔ Puno (45 km, PE-3S)</strong>, integrando MPLS L3 VPN, OSPFv2 Área 0, Firewalls NGFW, respaldo VPN IPsec sobre CGNAT y validación en vivo en Cisco Packet Tracer.
         </p>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-          <div class="font-bold text-[var(--primary)]">Sedes del Proyecto</div>
-          <div class="mt-1 text-[var(--foreground)]"><strong>Principal:</strong> Juliaca (Urb. Taparachi)<br/><strong>Sucursal:</strong> Puno (Av. Simón Bolívar)</div>
+      <div class="grid-3 text-xs">
+        <div class="box">
+          <div class="c-primary" style="font-weight:700">Sedes del Proyecto</div>
+          <div><strong>Principal:</strong> Juliaca (Urb. Taparachi)<br/><strong>Sucursal:</strong> Puno (Av. Simón Bolívar)</div>
         </div>
-        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-          <div class="font-bold text-[var(--success)]">Referencia Comercial</div>
-          <div class="mt-1 text-[var(--foreground)]"><strong>Corporación Vega</strong> (uso exclusivo como referencia del rubro; no reproduce infraestructura real).</div>
+        <div class="box">
+          <div class="c-success" style="font-weight:700">Referencia Comercial</div>
+          <div><strong>Corporación Vega</strong> (uso exclusivo como referencia del rubro; no reproduce infraestructura real).</div>
         </div>
-        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-          <div class="font-bold text-[var(--warning)]">Integrantes (Grupo de 3)</div>
-          <div contenteditable="true" class="mt-1 text-[var(--foreground)] outline-none border-b border-dashed border-[var(--border)] pb-0.5" title="Haz clic para escribir sus nombres">
-            Integrante 1 · Integrante 2 · Integrante 3
-          </div>
-          <div class="text-xs text-[var(--muted-foreground)] mt-1">Haz clic arriba para editar nombres</div>
+        <div class="box">
+          <div class="c-warning" style="font-weight:700">Integrantes (Grupo de 3)</div>
+          <div contenteditable="true" class="editable-names" title="Haz clic para escribir sus nombres">Integrante 1 · Integrante 2 · Integrante 3</div>
+          <div class="muted text-xs">Haz clic arriba para editar nombres</div>
         </div>
       </div>
 
-      <div class="flex flex-wrap gap-2 text-xs pt-2">
-        <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">MPLS L3 VPN (RFC 4364)</span>
-        <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">OSPFv2 Área 0 (RFC 2328)</span>
-        <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">NGFW FortiGate + ACLs</span>
-        <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">VPN IPsec + CGNAT NAT-T</span>
-        <span class="px-2.5 py-1 rounded-full border border-[var(--border)] bg-[var(--background)]">Zabbix + SNMPv3 + Syslog</span>
+      <div class="pill-list">
+        <span class="pill">MPLS L3 VPN (RFC 4364)</span>
+        <span class="pill">OSPFv2 Área 0 (RFC 2328)</span>
+        <span class="pill">NGFW FortiGate + ACLs</span>
+        <span class="pill">VPN IPsec + CGNAT NAT-T</span>
+        <span class="pill">Zabbix + SNMPv3 + Syslog</span>
       </div>
     </section>
 
     <!-- ==================== SLIDE 2: CORE BUSINESS & VIABILIDAD ==================== -->
-    <section id="slide-2" class="slide-view bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
-      <div class="border-b border-[var(--border)] pb-2.5">
-        <div class="text-xs font-bold text-[var(--primary)]">BLOQUE 1 · CONTEXTO EMPRESARIAL Y VIABILIDAD</div>
-        <h2 class="text-lg sm:text-2xl font-bold text-[var(--foreground)]">Core Business Mayorista, Realidad en Puno y Retorno Económico</h2>
-      </div>
-
-      <!-- 4 Core Business Flow Cards -->
-      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-xs">
-        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-          <div class="font-bold text-[var(--primary)]">1. Preventa en Ruta</div>
-          <p class="text-[var(--muted-foreground)]">Vendedores en bodegas de Juliaca y Puno sincronizan pedidos contra el <strong>ERP/WMS</strong> en tiempo real.</p>
-        </div>
-        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-          <div class="font-bold text-[var(--success)]">2. Picking WMS (Almacén)</div>
-          <p class="text-[var(--muted-foreground)]">Handhelds Wi-Fi 6 entre <strong>racks metálicos y líquidos</strong> + impresoras térmicas de guías.</p>
-        </div>
-        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-          <div class="font-bold text-[var(--warning)]">3. Caja y GRE SUNAT</div>
-          <p class="text-[var(--muted-foreground)]">Alto volumen de boletas, facturas y <strong>Guías de Remisión Electrónicas</strong>; cero tolerancia a cortes.</p>
-        </div>
-        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-          <div class="font-bold text-[var(--error)]">4. Control de Mermas</div>
-          <p class="text-[var(--muted-foreground)]">18 cámaras CCTV en patio de carga y almacén (<strong>VLAN 40</strong> aislada) + Wi-Fi transportistas (<strong>V50</strong>).</p>
+    <section id="slide-2" class="slide-view">
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Bloque 1 · Contexto Empresarial y Viabilidad</div>
+          <h2>Core Business Mayorista, Realidad en Puno y Retorno Económico</h2>
         </div>
       </div>
 
-      <!-- Visual CAPEX + OPEX Comparison -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-1">
-        <div class="lg:col-span-7 p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
-          <div class="flex items-center justify-between text-xs">
-            <span class="font-bold text-[var(--foreground)]">Inversión Inicial Referencial (CAPEX — Total: S/ 28,650)</span>
-            <span class="text-[var(--muted-foreground)]">46 usuarios + 18 CCTV</span>
-          </div>
-          <div class="space-y-2 text-xs">
-            <div><div class="flex justify-between mb-0.5"><span>Servidor ERP/WMS + Mini-PC Zabbix</span><span class="font-mono font-bold">S/ 6,300 (22%)</span></div><div class="h-2.5 rounded bg-[var(--border)]"><div class="h-full rounded bg-[var(--chart-5)]" style="width:92%"></div></div></div>
-            <div><div class="flex justify-between mb-0.5"><span>Switches L3 Core (2× Cisco CBS350)</span><span class="font-mono font-bold">S/ 6,200 (22%)</span></div><div class="h-2.5 rounded bg-[var(--border)]"><div class="h-full rounded bg-[var(--chart-1)]" style="width:90%"></div></div></div>
-            <div><div class="flex justify-between mb-0.5"><span>Firewalls NGFW (FortiGate 60F + 40F)</span><span class="font-mono font-bold">S/ 5,800 (20%)</span></div><div class="h-2.5 rounded bg-[var(--border)]"><div class="h-full rounded bg-[var(--error)]" style="width:84%"></div></div></div>
-            <div><div class="flex justify-between mb-0.5"><span>Switches L2 PoE+ (2× SG2428P + SG2218)</span><span class="font-mono font-bold">S/ 3,650 (13%)</span></div><div class="h-2.5 rounded bg-[var(--border)]"><div class="h-full rounded bg-[var(--chart-2)]" style="width:54%"></div></div></div>
-            <div><div class="flex justify-between mb-0.5"><span>Cableado Cat6 + 5 APs Wi-Fi 6 + 2 UPS/Supresores</span><span class="font-mono font-bold">S/ 6,700 (23%)</span></div><div class="h-2.5 rounded bg-[var(--border)]"><div class="h-full rounded bg-[var(--success)]" style="width:96%"></div></div></div>
-          </div>
+      <div class="grid-4 text-xs">
+        <div class="box">
+          <div class="c-primary" style="font-weight:700">1. Preventa en Ruta</div>
+          <p class="muted">Vendedores en bodegas de Juliaca y Puno sincronizan pedidos contra el <strong>ERP/WMS</strong> en tiempo real.</p>
+        </div>
+        <div class="box">
+          <div class="c-success" style="font-weight:700">2. Picking WMS (Almacén)</div>
+          <p class="muted">Handhelds Wi-Fi 6 entre <strong>racks metálicos y líquidos</strong> + impresoras térmicas de guías.</p>
+        </div>
+        <div class="box">
+          <div class="c-warning" style="font-weight:700">3. Caja y GRE SUNAT</div>
+          <p class="muted">Alto volumen de boletas, facturas y <strong>Guías de Remisión Electrónicas</strong>; cero tolerancia a cortes.</p>
+        </div>
+        <div class="box">
+          <div class="c-error" style="font-weight:700">4. Control de Mermas</div>
+          <p class="muted">18 cámaras CCTV en patio de carga y almacén (<strong>VLAN 40</strong> aislada) + Wi-Fi transportistas (<strong>V50</strong>).</p>
+        </div>
+      </div>
+
+      <div class="grid-12">
+        <div class="box span-7">
+          <div class="bar-label"><strong>Inversión Inicial Referencial (CAPEX — Total: S/ 28,650)</strong><span class="muted">46 usuarios + 18 CCTV</span></div>
+          <div class="bar-row"><div class="bar-label"><span>Servidor ERP/WMS + Mini-PC Zabbix</span><strong class="font-mono">S/ 6,300 (22%)</strong></div><div class="bar-track"><div class="bar-fill bg-purple" style="width:92%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Switches L3 Core (2× Cisco CBS350)</span><strong class="font-mono">S/ 6,200 (22%)</strong></div><div class="bar-track"><div class="bar-fill bg-primary" style="width:90%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Firewalls NGFW (FortiGate 60F + 40F)</span><strong class="font-mono">S/ 5,800 (20%)</strong></div><div class="bar-track"><div class="bar-fill bg-error" style="width:84%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Switches L2 PoE+ (2× SG2428P + SG2218)</span><strong class="font-mono">S/ 3,650 (13%)</strong></div><div class="bar-track"><div class="bar-fill bg-cyan" style="width:54%"></div></div></div>
+          <div class="bar-row"><div class="bar-label"><span>Cableado Cat6 + 5 APs Wi-Fi 6 + 2 UPS/Supresores</span><strong class="font-mono">S/ 6,700 (23%)</strong></div><div class="bar-track"><div class="bar-fill bg-success" style="width:96%"></div></div></div>
         </div>
 
-        <div class="lg:col-span-5 p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3 text-xs">
-          <div class="font-bold text-[var(--foreground)]">Justificación Financiera (Calidad sobre Cantidad)</div>
-          <div class="space-y-2">
-            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--success)]">
-              <div class="font-bold text-[var(--success)]">Diseño Elegido: S/ 2,470 / mes</div>
-              <div class="text-[var(--muted-foreground)]">MPLS 50M (S/ 1,200) + Fibra 200M JUL + Fibra 100M/LTE PUN.</div>
-            </div>
-            <div class="p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)]">
-              <div class="font-bold text-[var(--muted-foreground)]">Doble MPLS (Sobredimensionado): S/ 4,400 / mes</div>
-              <div class="text-[var(--muted-foreground)]">Nuestro diseño híbrido ahorra <strong>~44% anual (S/ 23,160/año)</strong>.</div>
-            </div>
+        <div class="box span-5 text-xs">
+          <strong>Justificación Financiera (Calidad sobre Cantidad)</strong>
+          <div class="box box-success">
+            <div class="c-success" style="font-weight:700">Diseño Elegido: S/ 2,470 / mes</div>
+            <div class="muted">MPLS 50M (S/ 1,200) + Fibra 200M JUL + Fibra 100M/LTE PUN.</div>
           </div>
-          <p class="text-[var(--foreground)] leading-relaxed">
-            <strong>Impacto en negocio:</strong> Con ventas de S/ 30,000/día, <strong>2 horas sin despacho</strong> cuestan más que el MPLS mensual. UPS y puesta a tierra protegen ante tormentas del altiplano (3,824 m s. n. m.).
-          </p>
+          <div class="box">
+            <div class="muted" style="font-weight:700">Doble MPLS (Sobredimensionado): S/ 4,400 / mes</div>
+            <div class="muted">Nuestro diseño híbrido ahorra <strong>~44% anual (S/ 23,160/año)</strong>.</div>
+          </div>
+          <p><strong>Impacto en negocio:</strong> Con ventas de S/ 30,000/día, <strong>2 horas sin despacho</strong> cuestan más que el MPLS mensual. UPS y puesta a tierra protegen ante tormentas del altiplano (3,824 m s. n. m.).</p>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 3: ARQUITECTURA HLD+LLD TIPO DRAW.IO CON SIMULACIÓN + CONFIGURACIÓN EN VIVO ==================== -->
-    <section id="slide-3" class="slide-view bg-[var(--card)] border border-[var(--border)] rounded-2xl p-4 sm:p-5 space-y-2.5">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2">
+    <!-- ==================== SLIDE 3: TOPOLOGÍA TIPO DRAW.IO + CONFIG + SIMULACIÓN ==================== -->
+    <section id="slide-3" class="slide-view">
+      <div class="slide-header">
         <div>
-          <div class="text-xs font-bold text-[var(--primary)]">BLOQUE 2A · ARQUITECTURA HLD + LLD (HAZ CLIC EN CUALQUIER EQUIPO PARA VER SU CONFIGURACIÓN)</div>
-          <h2 class="text-base sm:text-xl font-bold text-[var(--foreground)]">Topología Multisede Juliaca ↔ Puno (45 km PE-3S)</h2>
+          <div class="kicker">Bloque 2A · Arquitectura HLD + LLD (Haz clic en cualquier equipo para ver su configuración)</div>
+          <h2>Topología Multisede Juliaca ↔ Puno (45 km PE-3S)</h2>
         </div>
-        <div class="flex flex-wrap items-center gap-1.5">
-          <button onclick="s3Play('erp')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90">▶ Puno → ERP</button>
-          <button onclick="s3Play('sunat')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90">▶ Ventas → SUNAT</button>
-          <button onclick="s3Play('inv')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90">▶ Invitado (ACL 150)</button>
-          <button onclick="s3Play('cctv')" class="px-2.5 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)] hover:opacity-90">▶ CCTV (ACL 110)</button>
-          <label class="flex items-center gap-1.5 text-xs font-bold cursor-pointer px-2.5 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)]">
-            <input type="checkbox" id="s3MplsCut" onchange="s3ToggleMpls()" class="accent-[var(--error)] w-4 h-4" />
-            <span id="s3MplsTxt" class="text-[var(--success)]">MPLS: ACTIVO</span>
+        <div class="controls-group">
+          <button onclick="s3Play('erp')" class="btn btn-primary">▶ Puno → ERP</button>
+          <button onclick="s3Play('sunat')" class="btn">▶ Ventas → SUNAT</button>
+          <button onclick="s3Play('inv')" class="btn">▶ Invitado (ACL 150)</button>
+          <button onclick="s3Play('cctv')" class="btn">▶ CCTV (ACL 110)</button>
+          <label class="toggle-label">
+            <input type="checkbox" id="s3MplsCut" onchange="s3ToggleMpls()" />
+            <span id="s3MplsTxt" class="c-success">MPLS: ACTIVO</span>
           </label>
         </div>
       </div>
 
-      <div class="overflow-x-auto bg-[var(--background)] border border-[var(--border)] rounded-xl p-2">
-        <svg viewBox="0 0 1120 515" class="w-full min-w-[860px] h-auto select-none">
+      <div class="svg-wrap">
+        <svg viewBox="0 0 1120 515">
           <defs>
-            <!-- 3D Cylindrical Cisco Router -->
             <g id="ico-rtr">
               <path d="M-22,-4 L-22,10 A22,9 0 0,0 22,10 L22,-4 Z" fill="#0369A1" stroke="#E0F2FE" stroke-width="1.3"/>
               <ellipse cx="0" cy="-4" rx="22" ry="9" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.3"/>
               <path d="M-11,-7 L-4,-3 M11,-7 L4,-3 M-11,-1 L-4,-5 M11,-1 L4,-5" stroke="#FFFFFF" stroke-width="2" stroke-linecap="round"/>
-              <circle cx="-12" cy="7" r="1.5" fill="#4ADE80"/>
-              <circle cx="-6" cy="8" r="1.5" fill="#4ADE80"/>
+              <circle cx="-12" cy="7" r="1.5" fill="#4ADE80"/><circle cx="-6" cy="8" r="1.5" fill="#4ADE80"/>
             </g>
-            <!-- 3D Cisco Firewall Brick Wall -->
             <g id="ico-fw">
               <rect x="-22" y="-14" width="44" height="28" rx="4" fill="#B91C1C" stroke="#FEE2E2" stroke-width="1.4"/>
               <line x1="-22" y1="-5" x2="22" y2="-5" stroke="#FEE2E2" stroke-width="1.2"/>
@@ -192,7 +162,6 @@
               <line x1="11" y1="4" x2="11" y2="14" stroke="#FEE2E2" stroke-width="1.2"/>
               <circle cx="15" cy="-9" r="2.2" fill="#FDE047"/>
             </g>
-            <!-- 3D Cisco Switch L3 Core -->
             <g id="ico-swl3">
               <rect x="-24" y="-15" width="48" height="30" rx="5" fill="#0F4C81" stroke="#DBEAFE" stroke-width="1.4"/>
               <rect x="-24" y="7" width="48" height="8" rx="2" fill="#0B355C"/>
@@ -201,7 +170,6 @@
               <circle cx="-16" cy="11" r="1.4" fill="#4ADE80"/><circle cx="-11" cy="11" r="1.4" fill="#4ADE80"/>
               <circle cx="-6" cy="11" r="1.4" fill="#4ADE80"/><circle cx="15" cy="11" r="1.4" fill="#FBBF24"/>
             </g>
-            <!-- 3D Cisco Switch L2 PoE+ -->
             <g id="ico-swl2">
               <rect x="-26" y="-11" width="52" height="22" rx="4" fill="#0284C7" stroke="#E0F2FE" stroke-width="1.4"/>
               <path d="M-16,-4 L16,-4 M-16,1 L16,1" stroke="#FFFFFF" stroke-width="1.7" stroke-linecap="round"/>
@@ -210,7 +178,6 @@
               <rect x="4" y="5" width="4" height="3" fill="#FDE047"/><rect x="10" y="5" width="4" height="3" fill="#FDE047"/>
               <rect x="16" y="5" width="4" height="3" fill="#93C5FD"/>
             </g>
-            <!-- 3D Rack Server -->
             <g id="ico-srv">
               <rect x="-15" y="-17" width="30" height="34" rx="4" fill="#6D28D9" stroke="#EDE9FE" stroke-width="1.4"/>
               <rect x="-10" y="-12" width="20" height="5" rx="1" fill="#4C1D95"/>
@@ -220,263 +187,145 @@
             </g>
           </defs>
 
-          <!-- ==================== TOP BAND: CAPA WAN / OPERADORES (CENTERED AROUND X=560) ==================== -->
-          <rect x="12" y="8" width="1096" height="128" rx="12" fill="var(--chart-1)" fill-opacity="0.07" stroke="var(--chart-1)" stroke-width="1.6" stroke-dasharray="6 4"/>
+          <!-- TOP BAND: WAN -->
+          <rect x="12" y="8" width="1096" height="128" rx="12" fill="var(--primary)" fill-opacity="0.08" stroke="var(--primary)" stroke-width="1.6" stroke-dasharray="6 4"/>
           <text x="560" y="26" text-anchor="middle" fill="var(--primary)" font-size="12" font-weight="700">CAPA WAN / OPERADORES — MPLS L3 VPN (PRINCIPAL, RFC 4364) + INTERNET / VPN IPsec BACKUP (CGNAT, RFC 6598)</text>
 
-          <!-- WAN Connections (Symmetric!) -->
-          <line id="s3-ml" x1="342" y1="62" x2="442" y2="62" stroke="var(--chart-1)" stroke-width="4"/>
-          <line id="s3-mr" x1="678" y1="62" x2="778" y2="62" stroke="var(--chart-1)" stroke-width="4"/>
-          <path id="s3-vl" d="M 140 74 L 140 116 L 420 116" fill="none" stroke="var(--chart-4)" stroke-width="3" stroke-dasharray="6 4"/>
-          <path id="s3-vr" d="M 980 74 L 980 116 L 700 116" fill="none" stroke="var(--chart-4)" stroke-width="3" stroke-dasharray="6 4"/>
+          <line id="s3-ml" x1="342" y1="62" x2="442" y2="62" stroke="var(--primary)" stroke-width="4"/>
+          <line id="s3-mr" x1="678" y1="62" x2="778" y2="62" stroke="var(--primary)" stroke-width="4"/>
+          <path id="s3-vl" d="M 140 74 L 140 116 L 420 116" fill="none" stroke="var(--purple)" stroke-width="3" stroke-dasharray="6 4"/>
+          <path id="s3-vr" d="M 980 74 L 980 116 L 700 116" fill="none" stroke="var(--purple)" stroke-width="3" stroke-dasharray="6 4"/>
 
-          <!-- WAN Devices (Clickable!) -->
-          <g class="dev-click" onclick="s3Inspect('jul-cpe-inet')">
-            <g transform="translate(140,62)"><use href="#ico-rtr"/></g>
-            <text x="140" y="92" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">JUL-CPE-INET</text>
-            <text x="140" y="106" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Movistar 200M (IP Fija)</text>
-          </g>
+          <g class="dev-click" onclick="s3Inspect('jul-cpe-inet')"><g transform="translate(140,62)"><use href="#ico-rtr"/></g><text x="140" y="92" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">JUL-CPE-INET</text><text x="140" y="106" text-anchor="middle" fill="var(--muted)" font-size="12">Movistar 200M (IP Fija)</text></g>
+          <g class="dev-click" onclick="s3Inspect('mpls')"><g transform="translate(320,62)"><use href="#ico-rtr"/></g><text x="320" y="92" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">JUL-CPE-MPLS</text><text x="320" y="106" text-anchor="middle" fill="var(--muted)" font-size="12">172.16.0.6/30</text></g>
+          <g class="dev-click" onclick="s3Inspect('mpls')"><rect x="442" y="34" width="236" height="54" rx="24" fill="var(--primary)" fill-opacity="0.18" stroke="var(--primary)" stroke-width="2.5"/><text x="560" y="56" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">NUBE MPLS L3 VPN (50M)</text><text id="s3-mbadge" x="560" y="75" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">ACTIVO · OSPF Costo 10</text></g>
+          <g class="dev-click" onclick="s3Inspect('vpn')"><rect x="420" y="96" width="280" height="32" rx="14" fill="var(--purple)" fill-opacity="0.18" stroke="var(--purple)" stroke-width="2"/><text id="s3-vbadge" x="560" y="116" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">VPN IPsec + CGNAT · BACKUP (Costo 100 · UDP 4500)</text></g>
+          <g class="dev-click" onclick="s3Inspect('mpls')"><g transform="translate(800,62)"><use href="#ico-rtr"/></g><text x="800" y="92" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">PUN-CPE-MPLS</text><text x="800" y="106" text-anchor="middle" fill="var(--muted)" font-size="12">172.16.0.10/30</text></g>
+          <g class="dev-click" onclick="s3Inspect('pun-fw')"><g transform="translate(980,62)"><use href="#ico-rtr"/></g><text x="980" y="92" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">PUN-CPE-INET</text><text x="980" y="106" text-anchor="middle" fill="var(--muted)" font-size="12">Claro 100M + LTE CGNAT</text></g>
 
-          <g class="dev-click" onclick="s3Inspect('mpls')">
-            <g transform="translate(320,62)"><use href="#ico-rtr"/></g>
-            <text x="320" y="92" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">JUL-CPE-MPLS</text>
-            <text x="320" y="106" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">172.16.0.6/30</text>
-          </g>
+          <!-- LEFT: JULIACA -->
+          <rect x="12" y="146" width="534" height="358" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.8"/>
+          <text x="279" y="166" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">SEDE PRINCIPAL — JULIACA (Urb. Taparachi) · 10.10.0.0/16 · 32 u.</text>
 
-          <g class="dev-click" onclick="s3Inspect('mpls')">
-            <rect x="442" y="34" width="236" height="54" rx="24" fill="var(--chart-1)" fill-opacity="0.18" stroke="var(--chart-1)" stroke-width="2.5"/>
-            <text x="560" y="56" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="700">NUBE MPLS L3 VPN (50M)</text>
-            <text id="s3-mbadge" x="560" y="75" text-anchor="middle" fill="var(--success)" font-size="12" font-weight="700">ACTIVO · OSPF Costo 10</text>
-          </g>
-
-          <g class="dev-click" onclick="s3Inspect('vpn')">
-            <rect x="420" y="96" width="280" height="32" rx="14" fill="var(--chart-4)" fill-opacity="0.16" stroke="var(--chart-4)" stroke-width="2"/>
-            <text id="s3-vbadge" x="560" y="116" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">VPN IPsec + CGNAT · BACKUP (Costo 100 · UDP 4500)</text>
-          </g>
-
-          <g class="dev-click" onclick="s3Inspect('mpls')">
-            <g transform="translate(800,62)"><use href="#ico-rtr"/></g>
-            <text x="800" y="92" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">PUN-CPE-MPLS</text>
-            <text x="800" y="106" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">172.16.0.10/30</text>
-          </g>
-
-          <g class="dev-click" onclick="s3Inspect('pun-fw')">
-            <g transform="translate(980,62)"><use href="#ico-rtr"/></g>
-            <text x="980" y="92" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">PUN-CPE-INET</text>
-            <text x="980" y="106" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Claro 100M + LTE CGNAT</text>
-          </g>
-
-          <!-- ==================== LEFT: SEDE PRINCIPAL JULIACA (X=12..546, CENTER=279) ==================== -->
-          <rect x="12" y="146" width="534" height="358" rx="12" fill="var(--card)" stroke="var(--foreground)" stroke-opacity="0.35" stroke-width="1.8"/>
-          <text x="279" y="166" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="700">SEDE PRINCIPAL — JULIACA (Urb. Taparachi) · 10.10.0.0/16 · 32 u.</text>
-
-          <!-- Juliaca 4 Color-Coded Layer Bands -->
           <rect x="22" y="176" width="514" height="72" rx="8" fill="var(--error)" fill-opacity="0.08" stroke="var(--error)" stroke-opacity="0.35"/>
           <text x="30" y="191" fill="var(--error)" font-size="12" font-weight="700">BORDE / NGFW</text>
-
           <rect x="22" y="254" width="514" height="80" rx="8" fill="var(--success)" fill-opacity="0.08" stroke="var(--success)" stroke-opacity="0.35"/>
           <text x="30" y="269" fill="var(--success)" font-size="12" font-weight="700">NÚCLEO L3 + DATA CENTER</text>
-
-          <rect x="22" y="340" width="514" height="70" rx="8" fill="var(--chart-4)" fill-opacity="0.08" stroke="var(--chart-4)" stroke-opacity="0.35"/>
-          <text x="30" y="355" fill="var(--chart-4)" font-size="12" font-weight="700">ACCESO L2 PoE+ (802.1Q / 802.1w)</text>
-
+          <rect x="22" y="340" width="514" height="70" rx="8" fill="var(--purple)" fill-opacity="0.08" stroke="var(--purple)" stroke-opacity="0.35"/>
+          <text x="30" y="355" fill="var(--purple)" font-size="12" font-weight="700">ACCESO L2 PoE+ (802.1Q / 802.1w)</text>
           <rect x="22" y="416" width="514" height="78" rx="8" fill="var(--warning)" fill-opacity="0.09" stroke="var(--warning)" stroke-opacity="0.4"/>
           <text x="30" y="431" fill="var(--warning)" font-size="12" font-weight="700">USUARIOS / CORE BUSINESS</text>
 
-          <!-- Juliaca Connections -->
           <line x1="140" y1="116" x2="140" y2="196" stroke="var(--error)" stroke-width="2.5"/>
-          <line x1="320" y1="112" x2="320" y2="278" stroke="var(--chart-1)" stroke-width="3"/>
+          <line x1="320" y1="112" x2="320" y2="278" stroke="var(--primary)" stroke-width="3"/>
           <path d="M 140 226 L 140 292 L 296 292" fill="none" stroke="var(--error)" stroke-width="2.5"/>
-          <text x="218" y="286" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">172.16.0.0/30</text>
-          <line x1="344" y1="292" x2="430" y2="292" stroke="var(--chart-5)" stroke-width="2.5"/>
-          <line x1="320" y1="308" x2="195" y2="364" stroke="var(--foreground)" stroke-width="2.2"/>
-          <line x1="320" y1="308" x2="415" y2="364" stroke="var(--foreground)" stroke-width="2.2"/>
-          <line x1="221" y1="372" x2="389" y2="372" stroke="var(--chart-2)" stroke-width="1.8" stroke-dasharray="5 3"/>
-
+          <text x="218" y="286" text-anchor="middle" fill="var(--muted)" font-size="12">172.16.0.0/30</text>
+          <line x1="344" y1="292" x2="430" y2="292" stroke="var(--purple)" stroke-width="2.5"/>
+          <line x1="320" y1="308" x2="195" y2="364" stroke="var(--text)" stroke-width="2.2"/>
+          <line x1="320" y1="308" x2="415" y2="364" stroke="var(--text)" stroke-width="2.2"/>
+          <line x1="221" y1="372" x2="389" y2="372" stroke="var(--cyan)" stroke-width="1.8" stroke-dasharray="5 3"/>
           <line x1="195" y1="384" x2="96" y2="440" stroke="var(--error)" stroke-width="2"/>
           <line x1="195" y1="384" x2="248" y2="440" stroke="var(--success)" stroke-width="2"/>
           <line x1="415" y1="384" x2="425" y2="440" stroke="var(--primary)" stroke-width="2"/>
 
-          <!-- Juliaca Devices (Clickable!) -->
-          <g class="dev-click" onclick="s3Inspect('jul-fw')">
-            <g transform="translate(140,210)"><use href="#ico-fw"/></g>
-            <text x="235" y="206" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">JUL-FW-01 (FG-60F)</text>
-            <text x="235" y="222" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">NAT/PAT · ACL 110 · VPN</text>
-          </g>
-          <g class="dev-click" onclick="s3Inspect('ospf')">
-            <rect x="380" y="188" width="144" height="46" rx="7" fill="var(--background)" stroke="var(--warning)" stroke-width="1.3"/>
-            <text x="452" y="207" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">OSPFv2 Área 0</text>
-            <text x="452" y="224" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">SSL-VPN + MFA</text>
-          </g>
+          <g class="dev-click" onclick="s3Inspect('jul-fw')"><g transform="translate(140,210)"><use href="#ico-fw"/></g><text x="235" y="206" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">JUL-FW-01 (FG-60F)</text><text x="235" y="222" text-anchor="middle" fill="var(--muted)" font-size="12">NAT/PAT · ACL 110 · VPN</text></g>
+          <g class="dev-click" onclick="s3Inspect('ospf')"><rect x="380" y="188" width="144" height="46" rx="7" fill="var(--surface)" stroke="var(--warning)" stroke-width="1.3"/><text x="452" y="207" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">OSPFv2 Área 0</text><text x="452" y="224" text-anchor="middle" fill="var(--muted)" font-size="12">SSL-VPN + MFA</text></g>
+          <g class="dev-click" onclick="s3Inspect('jul-core')"><g transform="translate(320,292)"><use href="#ico-swl3"/></g><text x="320" y="324" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">JUL-SWL3-CORE-01 (ACL 150)</text></g>
+          <g class="dev-click" onclick="s3Inspect('erp')"><g transform="translate(446,290)"><use href="#ico-srv"/></g><text x="498" y="286" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">ERP/WMS</text><text x="498" y="303" text-anchor="middle" fill="var(--muted)" font-size="12">.60.10 / .20</text></g>
+          <g class="dev-click" onclick="s3Inspect('jul-acc')"><g transform="translate(195,372)"><use href="#ico-swl2"/></g><text x="195" y="401" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">JUL-SW-ACC-01 (PoE+)</text></g>
+          <g class="dev-click" onclick="s3Inspect('jul-acc')"><g transform="translate(415,372)"><use href="#ico-swl2"/></g><text x="415" y="401" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">JUL-SW-ACC-02</text></g>
+          <g class="dev-click" onclick="s3Inspect('cctv')"><rect x="32" y="440" width="130" height="46" rx="7" fill="var(--surface)" stroke="var(--error)" stroke-width="1.6"/><text x="97" y="459" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">CCTV Mermas (V40)</text><text x="97" y="476" text-anchor="middle" fill="var(--muted)" font-size="12">10.10.40.10 · Sin WAN</text></g>
+          <g class="dev-click" onclick="s3Inspect('wifi')"><rect x="174" y="440" width="150" height="46" rx="7" fill="var(--surface)" stroke="var(--success)" stroke-width="1.6"/><text x="249" y="459" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">Wi-Fi 6 (V30 / V50)</text><text x="249" y="476" text-anchor="middle" fill="var(--muted)" font-size="12">WMS · Invitado .50.10</text></g>
+          <g class="dev-click" onclick="s3Inspect('jul-core')"><rect x="336" y="440" width="190" height="46" rx="7" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.6"/><text x="431" y="459" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">Admin V10 · Ventas V20</text><text x="431" y="476" text-anchor="middle" fill="var(--muted)" font-size="12">GRE SUNAT · POS · UPS</text></g>
 
-          <g class="dev-click" onclick="s3Inspect('jul-core')">
-            <g transform="translate(320,292)"><use href="#ico-swl3"/></g>
-            <text x="320" y="324" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">JUL-SWL3-CORE-01 (ACL 150)</text>
-          </g>
+          <!-- RIGHT: PUNO -->
+          <rect x="574" y="146" width="534" height="358" rx="12" fill="var(--card)" stroke="var(--border)" stroke-width="1.8"/>
+          <text x="841" y="166" text-anchor="middle" fill="var(--text)" font-size="13" font-weight="700">SUCURSAL — PUNO (Av. Simón Bolívar) · 10.20.0.0/16 · 14 u.</text>
 
-          <g class="dev-click" onclick="s3Inspect('erp')">
-            <g transform="translate(446,290)"><use href="#ico-srv"/></g>
-            <text x="498" y="286" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">ERP/WMS</text>
-            <text x="498" y="303" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">.60.10 / .20</text>
-          </g>
-
-          <g class="dev-click" onclick="s3Inspect('jul-acc')">
-            <g transform="translate(195,372)"><use href="#ico-swl2"/></g>
-            <text x="195" y="401" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">JUL-SW-ACC-01 (PoE+)</text>
-          </g>
-          <g class="dev-click" onclick="s3Inspect('jul-acc')">
-            <g transform="translate(415,372)"><use href="#ico-swl2"/></g>
-            <text x="415" y="401" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">JUL-SW-ACC-02</text>
-          </g>
-
-          <!-- Juliaca End Zones -->
-          <g class="dev-click" onclick="s3Inspect('cctv')">
-            <rect x="32" y="440" width="130" height="46" rx="7" fill="var(--background)" stroke="var(--error)" stroke-width="1.6"/>
-            <text x="97" y="459" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">CCTV Mermas (V40)</text>
-            <text x="97" y="476" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">10.10.40.10 · Sin WAN</text>
-          </g>
-          <g class="dev-click" onclick="s3Inspect('wifi')">
-            <rect x="174" y="440" width="150" height="46" rx="7" fill="var(--background)" stroke="var(--success)" stroke-width="1.6"/>
-            <text x="249" y="459" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Wi-Fi 6 (V30 / V50)</text>
-            <text x="249" y="476" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">WMS · Invitado .50.10</text>
-          </g>
-          <g class="dev-click" onclick="s3Inspect('jul-core')">
-            <rect x="336" y="440" width="190" height="46" rx="7" fill="var(--background)" stroke="var(--primary)" stroke-width="1.6"/>
-            <text x="431" y="459" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Admin V10 · Ventas V20</text>
-            <text x="431" y="476" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">GRE SUNAT · POS · UPS</text>
-          </g>
-
-          <!-- ==================== RIGHT: SUCURSAL PUNO (X=574..1108, CENTER=841) ==================== -->
-          <rect x="574" y="146" width="534" height="358" rx="12" fill="var(--card)" stroke="var(--foreground)" stroke-opacity="0.35" stroke-width="1.8"/>
-          <text x="841" y="166" text-anchor="middle" fill="var(--foreground)" font-size="13" font-weight="700">SUCURSAL — PUNO (Av. Simón Bolívar) · 10.20.0.0/16 · 14 u.</text>
-
-          <!-- Puno 4 Color-Coded Layer Bands -->
           <rect x="584" y="176" width="514" height="72" rx="8" fill="var(--error)" fill-opacity="0.08" stroke="var(--error)" stroke-opacity="0.35"/>
           <text x="592" y="191" fill="var(--error)" font-size="12" font-weight="700">BORDE / NGFW</text>
-
           <rect x="584" y="254" width="514" height="80" rx="8" fill="var(--success)" fill-opacity="0.08" stroke="var(--success)" stroke-opacity="0.35"/>
           <text x="592" y="269" fill="var(--success)" font-size="12" font-weight="700">NÚCLEO L3 (DHCP LOCAL AUTÓNOMO)</text>
-
-          <rect x="584" y="340" width="514" height="70" rx="8" fill="var(--chart-4)" fill-opacity="0.08" stroke="var(--chart-4)" stroke-opacity="0.35"/>
-          <text x="592" y="355" fill="var(--chart-4)" font-size="12" font-weight="700">ACCESO L2 PoE+ (802.1Q / Port-Security)</text>
-
+          <rect x="584" y="340" width="514" height="70" rx="8" fill="var(--purple)" fill-opacity="0.08" stroke="var(--purple)" stroke-opacity="0.35"/>
+          <text x="592" y="355" fill="var(--purple)" font-size="12" font-weight="700">ACCESO L2 PoE+ (802.1Q / Port-Security)</text>
           <rect x="584" y="416" width="514" height="78" rx="8" fill="var(--warning)" fill-opacity="0.09" stroke="var(--warning)" stroke-opacity="0.4"/>
           <text x="592" y="431" fill="var(--warning)" font-size="12" font-weight="700">USUARIOS / OPERACIÓN PUNO</text>
 
-          <!-- Puno Connections -->
-          <line x1="800" y1="112" x2="800" y2="278" stroke="var(--chart-1)" stroke-width="3"/>
+          <line x1="800" y1="112" x2="800" y2="278" stroke="var(--primary)" stroke-width="3"/>
           <line x1="980" y1="116" x2="980" y2="196" stroke="var(--error)" stroke-width="2.5"/>
           <path d="M 980 226 L 980 292 L 824 292" fill="none" stroke="var(--error)" stroke-width="2.5"/>
-          <text x="902" y="286" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">172.16.0.12/30</text>
-          <line x1="800" y1="308" x2="800" y2="360" stroke="var(--foreground)" stroke-width="2.5"/>
+          <text x="902" y="286" text-anchor="middle" fill="var(--muted)" font-size="12">172.16.0.12/30</text>
+          <line x1="800" y1="308" x2="800" y2="360" stroke="var(--text)" stroke-width="2.5"/>
           <line x1="800" y1="384" x2="676" y2="440" stroke="var(--primary)" stroke-width="2"/>
           <line x1="800" y1="384" x2="846" y2="440" stroke="var(--success)" stroke-width="2"/>
           <line x1="800" y1="384" x2="1010" y2="440" stroke="var(--error)" stroke-width="2"/>
 
-          <!-- Puno Devices (Clickable!) -->
-          <g class="dev-click" onclick="s3Inspect('vpn')">
-            <rect x="596" y="188" width="166" height="46" rx="7" fill="var(--background)" stroke="var(--warning)" stroke-width="1.3"/>
-            <text x="679" y="207" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">Iniciador VPN NAT-T</text>
-            <text x="679" y="224" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Failover &lt;10 s · No-NAT</text>
-          </g>
-          <g class="dev-click" onclick="s3Inspect('pun-fw')">
-            <g transform="translate(980,210)"><use href="#ico-fw"/></g>
-            <text x="885" y="206" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">PUN-FW-01 (FG-40F)</text>
-            <text x="885" y="222" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">CGNAT · NAT/PAT · ACL 110</text>
-          </g>
+          <g class="dev-click" onclick="s3Inspect('vpn')"><rect x="596" y="188" width="166" height="46" rx="7" fill="var(--surface)" stroke="var(--warning)" stroke-width="1.3"/><text x="679" y="207" text-anchor="middle" fill="var(--warning)" font-size="12" font-weight="700">Iniciador VPN NAT-T</text><text x="679" y="224" text-anchor="middle" fill="var(--muted)" font-size="12">Failover &lt;10 s · No-NAT</text></g>
+          <g class="dev-click" onclick="s3Inspect('pun-fw')"><g transform="translate(980,210)"><use href="#ico-fw"/></g><text x="885" y="206" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">PUN-FW-01 (FG-40F)</text><text x="885" y="222" text-anchor="middle" fill="var(--muted)" font-size="12">CGNAT · NAT/PAT · ACL 110</text></g>
+          <g class="dev-click" onclick="s3Inspect('pun-core')"><g transform="translate(800,292)"><use href="#ico-swl3"/></g><text x="800" y="324" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">PUN-SWL3-01 (SVIs .1 · OSPF)</text></g>
+          <g class="dev-click" onclick="s3Inspect('jul-acc')"><g transform="translate(800,372)"><use href="#ico-swl2"/></g><text x="800" y="401" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">PUN-SW-ACC-01 (PoE+ 24p · MGMT .99.11)</text></g>
+          <g class="dev-click" onclick="s3Inspect('pun-core')"><rect x="594" y="440" width="164" height="46" rx="7" fill="var(--surface)" stroke="var(--primary)" stroke-width="1.6"/><text x="676" y="459" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">PUN-PC-VENTAS (V20)</text><text x="676" y="476" text-anchor="middle" fill="var(--muted)" font-size="12">10.20.20.10 · GRE SUNAT</text></g>
+          <g class="dev-click" onclick="s3Inspect('wifi')"><rect x="768" y="440" width="156" height="46" rx="7" fill="var(--surface)" stroke="var(--success)" stroke-width="1.6"/><text x="846" y="459" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">Wi-Fi 6 (V30 / V50)</text><text x="846" y="476" text-anchor="middle" fill="var(--muted)" font-size="12">Almacén · Transportistas</text></g>
+          <g class="dev-click" onclick="s3Inspect('cctv')"><rect x="934" y="440" width="154" height="46" rx="7" fill="var(--surface)" stroke="var(--error)" stroke-width="1.6"/><text x="1011" y="459" text-anchor="middle" fill="var(--text)" font-size="12" font-weight="700">CCTV Puno (V40)</text><text x="1011" y="476" text-anchor="middle" fill="var(--muted)" font-size="12">6 Cám + NVR · UPS</text></g>
 
-          <g class="dev-click" onclick="s3Inspect('pun-core')">
-            <g transform="translate(800,292)"><use href="#ico-swl3"/></g>
-            <text x="800" y="324" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">PUN-SWL3-01 (SVIs .1 · OSPF)</text>
-          </g>
-
-          <g class="dev-click" onclick="s3Inspect('jul-acc')">
-            <g transform="translate(800,372)"><use href="#ico-swl2"/></g>
-            <text x="800" y="401" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">PUN-SW-ACC-01 (PoE+ 24p · MGMT .99.11)</text>
-          </g>
-
-          <!-- Puno End Zones -->
-          <g class="dev-click" onclick="s3Inspect('pun-core')">
-            <rect x="594" y="440" width="164" height="46" rx="7" fill="var(--background)" stroke="var(--primary)" stroke-width="1.6"/>
-            <text x="676" y="459" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">PUN-PC-VENTAS (V20)</text>
-            <text x="676" y="476" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">10.20.20.10 · GRE SUNAT</text>
-          </g>
-          <g class="dev-click" onclick="s3Inspect('wifi')">
-            <rect x="768" y="440" width="156" height="46" rx="7" fill="var(--background)" stroke="var(--success)" stroke-width="1.6"/>
-            <text x="846" y="459" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">Wi-Fi 6 (V30 / V50)</text>
-            <text x="846" y="476" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">Almacén · Transportistas</text>
-          </g>
-          <g class="dev-click" onclick="s3Inspect('cctv')">
-            <rect x="934" y="440" width="154" height="46" rx="7" fill="var(--background)" stroke="var(--error)" stroke-width="1.6"/>
-            <text x="1011" y="459" text-anchor="middle" fill="var(--foreground)" font-size="12" font-weight="700">CCTV Puno (V40)</text>
-            <text x="1011" y="476" text-anchor="middle" fill="var(--muted-foreground)" font-size="12">6 Cám + NVR · UPS</text>
-          </g>
-
-          <!-- Animated Packet -->
-          <circle id="s3Dot" cx="-40" cy="-40" r="10" fill="var(--primary)" stroke="var(--background)" stroke-width="3" opacity="0"/>
+          <circle id="s3Dot" cx="-40" cy="-40" r="10" fill="var(--primary)" stroke="var(--bg)" stroke-width="3" opacity="0"/>
           <text id="s3X" x="-40" y="-40" text-anchor="middle" fill="var(--error)" font-size="24" font-weight="900" opacity="0">✖</text>
         </svg>
       </div>
 
-      <!-- Dynamic Inspector + Live Configuration Box -->
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-2.5 text-xs">
-        <div id="s3Narration" class="lg:col-span-6 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-          <div class="font-bold text-[var(--primary)]">Inspector Interactivo — Haz clic en un equipo o simulación (▶)</div>
-          <div class="text-[var(--foreground)]">Al seleccionar cualquier router, firewall, switch, nube WAN o botón de simulación arriba, aquí aparecerá su explicación técnica y a la derecha su <strong>configuración Cisco IOS / política real</strong>.</div>
+      <div class="grid-12 text-xs">
+        <div id="s3Narration" class="box span-6">
+          <div class="c-primary" style="font-weight:700">Inspector Interactivo — Haz clic en un equipo o simulación (▶)</div>
+          <div>Al seleccionar cualquier router, firewall, switch, nube WAN o botón de simulación arriba, aquí aparecerá su explicación técnica y a la derecha su <strong>configuración Cisco IOS / política real</strong>.</div>
         </div>
-        <div class="lg:col-span-6 p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-          <div id="s3ConfigTitle" class="font-bold text-[var(--warning)] mb-1">Configuración Técnica Aplicada (Cisco IOS / NGFW)</div>
-          <pre id="s3ConfigCode" class="font-mono text-xs text-[var(--foreground)] overflow-x-auto whitespace-pre-wrap leading-snug">! Haz clic en JUL-FW-01, JUL-SWL3-CORE-01, Nube MPLS, VPN IPsec
+        <div class="box span-6">
+          <div id="s3ConfigTitle" class="c-warning" style="font-weight:700">Configuración Técnica Aplicada (Cisco IOS / NGFW)</div>
+          <pre id="s3ConfigCode" class="cli">! Haz clic en JUL-FW-01, JUL-SWL3-CORE-01, Nube MPLS, VPN IPsec
 ! o ejecuta una simulación (▶) para ver los comandos exactos aquí.</pre>
         </div>
       </div>
     </section>
 
     <!-- ==================== SLIDE 4: DIRECCIONAMIENTO LLD Y VLANS ==================== -->
-    <section id="slide-4" class="slide-view bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
-      <div class="border-b border-[var(--border)] pb-2.5">
-        <div class="text-xs font-bold text-[var(--primary)]">BLOQUE 2B · DIRECCIONAMIENTO LLD, VLANS Y DESPLIEGUE FÍSICO</div>
-        <h2 class="text-lg sm:text-2xl font-bold text-[var(--foreground)]">Segmentación Simétrica RFC 1918 + Enlaces /30 OSPF</h2>
+    <section id="slide-4" class="slide-view">
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Bloque 2B · Direccionamiento LLD, VLANs y Despliegue Físico</div>
+          <h2>Segmentación Simétrica RFC 1918 + Enlaces /30 OSPF</h2>
+        </div>
       </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs border-collapse">
+      <div class="table-wrap">
+        <table>
           <thead>
-            <tr class="bg-[var(--primary)] text-[var(--primary-foreground)]">
-              <th class="p-2 text-left rounded-tl-lg">VLAN</th>
-              <th class="p-2 text-left">Área / Core Business</th>
-              <th class="p-2 text-left">Juliaca (10.10/16)</th>
-              <th class="p-2 text-left">Puno (10.20/16)</th>
-              <th class="p-2 text-left">GW SVI</th>
-              <th class="p-2 text-left rounded-tr-lg">Política / DHCP</th>
-            </tr>
+            <tr><th>VLAN</th><th>Área / Core Business</th><th>Juliaca (10.10/16)</th><th>Puno (10.20/16)</th><th>GW SVI</th><th>Política / DHCP</th></tr>
           </thead>
-          <tbody class="divide-y divide-[var(--border)] font-mono">
-            <tr><td class="p-2 font-bold">10</td><td class="p-2 font-sans">Administración (Compras/Créditos)</td><td class="p-2">10.10.10.0/24</td><td class="p-2">10.20.10.0/24</td><td class="p-2">.1</td><td class="p-2 font-sans">DHCP .50–.150 · ERP + NVR</td></tr>
-            <tr class="bg-[var(--background)]"><td class="p-2 font-bold">20</td><td class="p-2 font-sans">Caja / Ventas (GRE SUNAT + POS)</td><td class="p-2">10.10.20.0/24</td><td class="p-2">10.20.20.0/24</td><td class="p-2">.1</td><td class="p-2 font-sans">DHCP .50–.150 · Solo ERP/Web</td></tr>
-            <tr><td class="p-2 font-bold">30</td><td class="p-2 font-sans">Almacén WMS (Handhelds Wi-Fi 6)</td><td class="p-2">10.10.30.0/24</td><td class="p-2">10.20.30.0/24</td><td class="p-2">.1</td><td class="p-2 font-sans">DHCP .50–.180 · Solo ERP/WMS</td></tr>
-            <tr class="bg-[var(--background)]"><td class="p-2 font-bold">40</td><td class="p-2 font-sans">CCTV Control de Mermas</td><td class="p-2">10.10.40.0/24</td><td class="p-2">10.20.40.0/24</td><td class="p-2">.1</td><td class="p-2 font-sans">Estático (.10 NVR) · ACL 110 Sin WAN</td></tr>
-            <tr><td class="p-2 font-bold">50</td><td class="p-2 font-sans">Transportistas / Invitados</td><td class="p-2">10.10.50.0/24</td><td class="p-2">10.20.50.0/24</td><td class="p-2">.1</td><td class="p-2 font-sans">DHCP .20–.200 · ACL 150 Solo WAN</td></tr>
-            <tr class="bg-[var(--background)]"><td class="p-2 font-bold">60</td><td class="p-2 font-sans">Servidores (ERP/WMS + Zabbix)</td><td class="p-2">10.10.60.0/24</td><td class="p-2 font-sans">No aplica</td><td class="p-2">10.10.60.1</td><td class="p-2 font-sans">Estático (.10 ERP · .20 Monitoreo)</td></tr>
-            <tr><td class="p-2 font-bold">99</td><td class="p-2 font-sans">Gestión de Red (MGMT)</td><td class="p-2">10.10.99.0/24</td><td class="p-2">10.20.99.0/24</td><td class="p-2">.1</td><td class="p-2 font-sans">Estático (.11/.12 SW · .21 APs)</td></tr>
+          <tbody>
+            <tr><td class="font-mono"><strong>10</strong></td><td>Administración (Compras/Créditos)</td><td class="font-mono">10.10.10.0/24</td><td class="font-mono">10.20.10.0/24</td><td class="font-mono">.1</td><td>DHCP .50–.150 · ERP + NVR</td></tr>
+            <tr><td class="font-mono"><strong>20</strong></td><td>Caja / Ventas (GRE SUNAT + POS)</td><td class="font-mono">10.10.20.0/24</td><td class="font-mono">10.20.20.0/24</td><td class="font-mono">.1</td><td>DHCP .50–.150 · Solo ERP/Web</td></tr>
+            <tr><td class="font-mono"><strong>30</strong></td><td>Almacén WMS (Handhelds Wi-Fi 6)</td><td class="font-mono">10.10.30.0/24</td><td class="font-mono">10.20.30.0/24</td><td class="font-mono">.1</td><td>DHCP .50–.180 · Solo ERP/WMS</td></tr>
+            <tr><td class="font-mono"><strong>40</strong></td><td>CCTV Control de Mermas</td><td class="font-mono">10.10.40.0/24</td><td class="font-mono">10.20.40.0/24</td><td class="font-mono">.1</td><td>Estático (.10 NVR) · ACL 110 Sin WAN</td></tr>
+            <tr><td class="font-mono"><strong>50</strong></td><td>Transportistas / Invitados</td><td class="font-mono">10.10.50.0/24</td><td class="font-mono">10.20.50.0/24</td><td class="font-mono">.1</td><td>DHCP .20–.200 · ACL 150 Solo WAN</td></tr>
+            <tr><td class="font-mono"><strong>60</strong></td><td>Servidores (ERP/WMS + Zabbix)</td><td class="font-mono">10.10.60.0/24</td><td>No aplica</td><td class="font-mono">10.10.60.1</td><td>Estático (.10 ERP · .20 Monitoreo)</td></tr>
+            <tr><td class="font-mono"><strong>99</strong></td><td>Gestión de Red (MGMT)</td><td class="font-mono">10.10.99.0/24</td><td class="font-mono">10.20.99.0/24</td><td class="font-mono">.1</td><td>Estático (.11/.12 SW · .21 APs)</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
-          <div class="font-bold text-[var(--primary)]">Subredes Punto a Punto /30 (2 IPs útiles, cero desperdicio)</div>
-          <div class="font-mono space-y-0.5 text-[var(--foreground)]">
-            <div>• <strong>172.16.0.0/30</strong> : JUL-SWL3 (.1) ↔ JUL-FW (.2)</div>
-            <div>• <strong>172.16.0.4/30</strong> : JUL-SWL3 (.5) ↔ CPE-MPLS (.6)</div>
-            <div>• <strong>172.16.0.8/30</strong> : PUN-SWL3 (.9) ↔ CPE-MPLS (.10)</div>
-            <div>• <strong>172.16.0.12/30</strong>: PUN-SWL3 (.13) ↔ PUN-FW (.14)</div>
-            <div>• <strong>172.16.255.0/30</strong>: Túnel Backup VPN VTI (JUL .1 ↔ PUN .2)</div>
+      <div class="grid-2 text-xs">
+        <div class="box">
+          <div class="c-primary" style="font-weight:700">Subredes Punto a Punto /30 (2 IPs útiles, cero desperdicio)</div>
+          <div class="font-mono">
+            • <strong>172.16.0.0/30</strong> : JUL-SWL3 (.1) ↔ JUL-FW (.2)<br/>
+            • <strong>172.16.0.4/30</strong> : JUL-SWL3 (.5) ↔ CPE-MPLS (.6)<br/>
+            • <strong>172.16.0.8/30</strong> : PUN-SWL3 (.9) ↔ CPE-MPLS (.10)<br/>
+            • <strong>172.16.0.12/30</strong>: PUN-SWL3 (.13) ↔ PUN-FW (.14)<br/>
+            • <strong>172.16.255.0/30</strong>: Túnel Backup VPN VTI (JUL .1 ↔ PUN .2)
           </div>
         </div>
-        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
-          <div class="font-bold text-[var(--success)]">Decisiones Físicas y de Routing Justificadas</div>
-          <ul class="list-disc list-inside space-y-1 text-[var(--foreground)]">
+        <div class="box">
+          <div class="c-success" style="font-weight:700">Decisiones Físicas y de Routing Justificadas</div>
+          <ul class="clean-list">
             <li><strong>Switch L3 Core:</strong> Enruta picking WMS e impresión local a velocidad Gigabit sin saturar el firewall.</li>
             <li><strong>3 APs Wi-Fi 6 en Juliaca (2 en Puno):</strong> Racks metálicos y bebidas atenúan señal; 802.11ax cubre pasillos.</li>
             <li><strong>Exclusiones:</strong> Sin LACP hoy (SFP libres para futuro) ni HA de Firewalls (no sobredimensiona CAPEX).</li>
@@ -486,163 +335,131 @@
     </section>
 
     <!-- ==================== SLIDE 5: CONECTIVIDAD WAN ==================== -->
-    <section id="slide-5" class="slide-view bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
-      <div class="border-b border-[var(--border)] pb-2.5">
-        <div class="text-xs font-bold text-[var(--primary)]">BLOQUE 3 · CONECTIVIDAD WAN HÍBRIDA (JULIACA ↔ PUNO · 45 KM)</div>
-        <h2 class="text-lg sm:text-2xl font-bold text-[var(--foreground)]">Operadores Locales, Dimensionamiento y Failover OSPF</h2>
+    <section id="slide-5" class="slide-view">
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Bloque 3 · Conectividad WAN Híbrida (Juliaca ↔ Puno · 45 km)</div>
+          <h2>Operadores Locales, Dimensionamiento y Failover OSPF</h2>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 text-xs">
-        <div class="lg:col-span-7 space-y-3">
-          <div class="overflow-x-auto">
-            <table class="w-full border-collapse">
-              <thead>
-                <tr class="bg-[var(--primary)] text-[var(--primary-foreground)]">
-                  <th class="p-2 text-left">Sede</th><th class="p-2 text-left">Enlace / ISP</th><th class="p-2 text-left">Velocidad</th><th class="p-2 text-left">OPEX</th>
-                </tr>
-              </thead>
-              <tbody class="divide-y divide-[var(--border)]">
-                <tr><td class="p-2 font-bold">JUL ↔ PUN</td><td class="p-2">MPLS L3 VPN (Movistar / Optical)</td><td class="p-2 font-mono">50M simétrico</td><td class="p-2 font-mono">S/ 1,200</td></tr>
-                <tr class="bg-[var(--background)]"><td class="p-2 font-bold">Juliaca</td><td class="p-2">Fibra Movistar Empresas (IP Fija)</td><td class="p-2 font-mono">200M simétrico</td><td class="p-2 font-mono">S/ 650</td></tr>
-                <tr><td class="p-2 font-bold">Puno</td><td class="p-2">Claro Fibra + Entel 4G LTE (CGNAT)</td><td class="p-2 font-mono">100M + 50M LTE</td><td class="p-2 font-mono">S/ 620</td></tr>
+      <div class="grid-12 text-xs">
+        <div class="span-7" style="display:flex;flex-direction:column;gap:12px;">
+          <div class="table-wrap">
+            <table>
+              <thead><tr><th>Sede</th><th>Enlace / ISP</th><th>Velocidad</th><th>OPEX</th></tr></thead>
+              <tbody>
+                <tr><td><strong>JUL ↔ PUN</strong></td><td>MPLS L3 VPN (Movistar / Optical)</td><td class="font-mono">50M simétrico</td><td class="font-mono">S/ 1,200</td></tr>
+                <tr><td><strong>Juliaca</strong></td><td>Fibra Movistar Empresas (IP Fija)</td><td class="font-mono">200M simétrico</td><td class="font-mono">S/ 650</td></tr>
+                <tr><td><strong>Puno</strong></td><td>Claro Fibra + Entel 4G LTE (CGNAT)</td><td class="font-mono">100M + 50M LTE</td><td class="font-mono">S/ 620</td></tr>
               </tbody>
             </table>
           </div>
-
-          <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-            <div class="font-bold text-[var(--foreground)]">Demanda Pico vs. Capacidad Contratada (&gt;65% Holgura)</div>
-            <div>
-              <div class="flex justify-between mb-1"><span>Sede Juliaca (Pico 80 Mbps vs. 250 Mbps totales)</span><span class="font-mono font-bold text-[var(--success)]">32% uso</span></div>
-              <div class="h-3 rounded bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--primary)]" style="width:32%"></div></div>
-            </div>
-            <div>
-              <div class="flex justify-between mb-1"><span>Sucursal Puno (Pico 44 Mbps vs. 150 Mbps totales)</span><span class="font-mono font-bold text-[var(--success)]">29% uso</span></div>
-              <div class="h-3 rounded bg-[var(--border)] overflow-hidden"><div class="h-full bg-[var(--chart-2)]" style="width:29%"></div></div>
-            </div>
-            <div class="text-[var(--muted-foreground)]">Tráfico estimado: ERP/SUNAT (15M) + Inter-Sede MPLS (15M) + CCTV H.265 (12M) + Web/Invitados (38M).</div>
+          <div class="box">
+            <strong>Demanda Pico vs. Capacidad Contratada (&gt;65% Holgura)</strong>
+            <div class="bar-row"><div class="bar-label"><span>Sede Juliaca (Pico 80 Mbps vs. 250 Mbps totales)</span><strong class="c-success font-mono">32% uso</strong></div><div class="bar-track"><div class="bar-fill bg-primary" style="width:32%"></div></div></div>
+            <div class="bar-row"><div class="bar-label"><span>Sucursal Puno (Pico 44 Mbps vs. 150 Mbps totales)</span><strong class="c-success font-mono">29% uso</strong></div><div class="bar-track"><div class="bar-fill bg-cyan" style="width:29%"></div></div></div>
+            <div class="muted">Tráfico estimado: ERP/SUNAT (15M) + Inter-Sede MPLS (15M) + CCTV H.265 (12M) + Web/Invitados (38M).</div>
           </div>
         </div>
 
-        <div class="lg:col-span-5 p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2.5">
-          <div class="font-bold text-[var(--primary)]">Escalera de Resiliencia OSPF (RFC 2328)</div>
-          <div class="p-2.5 rounded-lg bg-[var(--card)] border-l-4 border-[var(--chart-1)]">
-            <div class="font-bold">1. Principal: MPLS L3 VPN (Costo = 10)</div>
-            <div class="text-[var(--muted-foreground)]">QoS/SLA garantizado para ERP, WMS y facturación.</div>
-          </div>
-          <div class="text-center font-bold text-[var(--error)]">↓ Falla MPLS (OSPF converge en &lt;10 s)</div>
-          <div class="p-2.5 rounded-lg bg-[var(--card)] border-l-4 border-[var(--chart-4)]">
-            <div class="font-bold">2. Backup: VPN IPsec IKEv2 (Costo = 100)</div>
-            <div class="text-[var(--muted-foreground)]">Túnel VTI 172.16.255.0/30 cifrado AES-256 sobre Fibra.</div>
-          </div>
-          <div class="text-center font-bold text-[var(--warning)]">↓ Si cae Fibra en Puno</div>
-          <div class="p-2.5 rounded-lg bg-[var(--card)] border-l-4 border-[var(--warning)]">
-            <div class="font-bold">3. Contingencia: 4G/LTE con CGNAT</div>
-            <div class="text-[var(--muted-foreground)]">Puno inicia IPsec con NAT-T UDP 4500 hacia IP fija Juliaca.</div>
-          </div>
+        <div class="box span-5">
+          <div class="c-primary" style="font-weight:700">Escalera de Resiliencia OSPF (RFC 2328)</div>
+          <div class="step-card"><strong>1. Principal: MPLS L3 VPN (Costo = 10)</strong><div class="muted">QoS/SLA garantizado para ERP, WMS y facturación.</div></div>
+          <div class="text-center c-error" style="font-weight:700">↓ Falla MPLS (OSPF converge en &lt;10 s)</div>
+          <div class="step-card purple"><strong>2. Backup: VPN IPsec IKEv2 (Costo = 100)</strong><div class="muted">Túnel VTI 172.16.255.0/30 cifrado AES-256 sobre Fibra.</div></div>
+          <div class="text-center c-warning" style="font-weight:700">↓ Si cae Fibra en Puno</div>
+          <div class="step-card warning"><strong>3. Contingencia: 4G/LTE con CGNAT</strong><div class="muted">Puno inicia IPsec con NAT-T UDP 4500 hacia IP fija Juliaca.</div></div>
         </div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 6: SEGURIDAD Y MATRIZ ACL INTERACTIVA ==================== -->
-    <section id="slide-6" class="slide-view bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
-      <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--border)] pb-2.5">
+    <!-- ==================== SLIDE 6: SEGURIDAD Y MATRIZ ACL ==================== -->
+    <section id="slide-6" class="slide-view">
+      <div class="slide-header">
         <div>
-          <div class="text-xs font-bold text-[var(--primary)]">BLOQUE 4 · SEGURIDAD PERIMETRAL, FIREWALL Y ACLs</div>
-          <h2 class="text-lg sm:text-xl font-bold text-[var(--foreground)]">Defensa en Profundidad y Matriz Inter-VLAN (Implicit Deny)</h2>
+          <div class="kicker">Bloque 4 · Seguridad Perimetral, Firewall y ACLs</div>
+          <h2>Defensa en Profundidad y Matriz Inter-VLAN (Implicit Deny)</h2>
         </div>
-        <div class="flex flex-wrap gap-1.5 text-xs">
-          <button onclick="s6Test('inv')" class="px-2.5 py-1.5 rounded-lg font-bold bg-[var(--error)] text-white">Probar Invitado → ERP</button>
-          <button onclick="s6Test('cctv')" class="px-2.5 py-1.5 rounded-lg font-bold bg-[var(--warning)] text-white">Probar CCTV → WAN</button>
-          <button onclick="s6Test('vta')" class="px-2.5 py-1.5 rounded-lg font-bold bg-[var(--success)] text-white">Probar Ventas → ERP</button>
+        <div class="controls-group">
+          <button onclick="s6Test('inv')" class="btn btn-error">Probar Invitado → ERP</button>
+          <button onclick="s6Test('cctv')" class="btn btn-warning">Probar CCTV → WAN</button>
+          <button onclick="s6Test('vta')" class="btn btn-success">Probar Ventas → ERP</button>
         </div>
       </div>
 
-      <div id="s6Result" class="p-2.5 rounded-lg bg-[var(--background)] border border-[var(--border)] text-xs text-[var(--muted-foreground)]">
-        Haz clic en uno de los 3 botones de prueba arriba para mostrar en vivo la regla ACL y el resultado validado en Cisco Packet Tracer.
-      </div>
+      <div id="s6Result" class="box text-xs muted">Haz clic en uno de los 3 botones de prueba arriba para mostrar en vivo la regla ACL y el resultado validado en Cisco Packet Tracer.</div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs text-center border-collapse">
+      <div class="table-wrap">
+        <table class="text-center">
           <thead>
-            <tr class="bg-[var(--primary)] text-[var(--primary-foreground)]">
-              <th class="p-2 text-left">Origen \ Destino</th><th class="p-2">V10 Adm</th><th class="p-2">V20 Vta</th><th class="p-2">V30 WMS</th><th class="p-2">V40 CCTV</th><th class="p-2">V50 Inv</th><th class="p-2">V60 ERP</th><th class="p-2">V99 MGMT</th><th class="p-2">WAN</th>
-            </tr>
+            <tr><th style="text-align:left">Origen \ Destino</th><th>V10 Adm</th><th>V20 Vta</th><th>V30 WMS</th><th>V40 CCTV</th><th>V50 Inv</th><th>V60 ERP</th><th>V99 MGMT</th><th>WAN</th></tr>
           </thead>
-          <tbody class="divide-y divide-[var(--border)] font-semibold">
-            <tr><td class="p-1.5 text-left font-bold">V10 Admin</td><td class="p-1.5 text-[var(--success)]">LOCAL</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--warning)]">NVR 443</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--warning)]">ERP 443</td><td class="p-1.5 text-[var(--warning)]">SSH 22</td><td class="p-1.5 text-[var(--success)]">PERMIT</td></tr>
-            <tr class="bg-[var(--background)]"><td class="p-1.5 text-left font-bold">V20 Ventas</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--success)]">LOCAL</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--warning)]">ERP 443</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--warning)]">SUNAT</td></tr>
-            <tr><td class="p-1.5 text-left font-bold">V30 Almacén</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--success)]">LOCAL</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--warning)]">WMS 443</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--warning)]">Limitado</td></tr>
-            <tr class="bg-[var(--background)]"><td class="p-1.5 text-left font-bold">V40 CCTV</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--success)]">LOCAL L2</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY (110)</td></tr>
-            <tr><td class="p-1.5 text-left font-bold">V50 Invitados</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--success)]">Aislado</td><td class="p-1.5 text-[var(--error)]">DENY (150)</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--warning)]">Solo Web</td></tr>
-            <tr class="bg-[var(--background)]"><td class="p-1.5 text-left font-bold">V99 Gestión</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--warning)]">SNMP</td><td class="p-1.5 text-[var(--error)]">DENY</td><td class="p-1.5 text-[var(--warning)]">Zabbix/Log</td><td class="p-1.5 text-[var(--success)]">LOCAL</td><td class="p-1.5 text-[var(--error)]">DENY</td></tr>
+          <tbody>
+            <tr><td style="text-align:left"><strong>V10 Admin</strong></td><td class="c-success"><strong>LOCAL</strong></td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-warning">NVR 443</td><td class="c-error">DENY</td><td class="c-warning">ERP 443</td><td class="c-warning">SSH 22</td><td class="c-success"><strong>PERMIT</strong></td></tr>
+            <tr><td style="text-align:left"><strong>V20 Ventas</strong></td><td class="c-error">DENY</td><td class="c-success"><strong>LOCAL</strong></td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-warning">ERP 443</td><td class="c-error">DENY</td><td class="c-warning">SUNAT</td></tr>
+            <tr><td style="text-align:left"><strong>V30 Almacén</strong></td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-success"><strong>LOCAL</strong></td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-warning">WMS 443</td><td class="c-error">DENY</td><td class="c-warning">Limitado</td></tr>
+            <tr><td style="text-align:left"><strong>V40 CCTV</strong></td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-success"><strong>LOCAL L2</strong></td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-error"><strong>DENY (110)</strong></td></tr>
+            <tr><td style="text-align:left"><strong>V50 Invitados</strong></td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-success">Aislado</td><td class="c-error"><strong>DENY (150)</strong></td><td class="c-error">DENY</td><td class="c-warning">Solo Web</td></tr>
+            <tr><td style="text-align:left"><strong>V99 Gestión</strong></td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-error">DENY</td><td class="c-warning">SNMP</td><td class="c-error">DENY</td><td class="c-warning">Zabbix/Log</td><td class="c-success"><strong>LOCAL</strong></td><td class="c-error">DENY</td></tr>
           </tbody>
         </table>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-          <strong class="text-[var(--error)]">Perímetro NGFW (FortiGate 60F/40F):</strong> Inspección Stateful, IPS contra ransomware, filtrado web y cero port-forwarding (acceso remoto solo por SSL-VPN + MFA).
-        </div>
-        <div class="p-3 rounded-xl bg-[var(--background)] border border-[var(--border)]">
-          <strong class="text-[var(--success)]">Seguridad Capa 2:</strong> Port-Security (máx. 2 MAC sticky/restrict), DHCP Snooping (uplink trusted), BPDU Guard, WPA3 y puertos libres apagados.
-        </div>
+      <div class="grid-2 text-xs">
+        <div class="box"><strong class="c-error">Perímetro NGFW (FortiGate 60F/40F):</strong> Inspección Stateful, IPS contra ransomware, filtrado web y cero port-forwarding (acceso remoto solo por SSL-VPN + MFA).</div>
+        <div class="box"><strong class="c-success">Seguridad Capa 2:</strong> Port-Security (máx. 2 MAC sticky/restrict), DHCP Snooping (uplink trusted), BPDU Guard, WPA3 y puertos libres apagados.</div>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 7: SERVICIOS Y CGNAT INTERACTIVO ==================== -->
-    <section id="slide-7" class="slide-view bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
-      <div class="border-b border-[var(--border)] pb-2.5">
-        <div class="text-xs font-bold text-[var(--primary)]">BLOQUE 5 · SERVICIOS DE RED Y SOLUCIÓN A CGNAT</div>
-        <h2 class="text-lg sm:text-2xl font-bold text-[var(--foreground)]">DHCP Local, DNS, NAT/PAT y Cómo Vencemos el CGNAT en Puno</h2>
-      </div>
-
-      <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
-        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-          <div class="font-bold text-[var(--primary)]">DHCP Local (RFC 2131)</div>
-          <p class="text-[var(--muted-foreground)]">Alojado en JUL-SWL3 y PUN-SWL3 (proceso DORA). Si cae MPLS, Puno sigue asignando IPs localmente sin depender de Relay.</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-          <div class="font-bold text-[var(--success)]">DNS Corporativo (RFC 1035)</div>
-          <p class="text-[var(--muted-foreground)]">Zona local en JUL-SRV-ERP (10.10.60.10) + forwarders 1.1.1.1 / 8.8.8.8 + caché local en PUN-FW-01.</p>
-        </div>
-        <div class="p-3.5 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1">
-          <div class="font-bold text-[var(--warning)]">NAT/PAT + Exemption (RFC 3022)</div>
-          <p class="text-[var(--muted-foreground)]">PAT Overload para salida SUNAT/Web; <strong>NAT Exemption (No-NAT)</strong> obligatorio para 10.10/16 ↔ 10.20/16.</p>
+    <!-- ==================== SLIDE 7: SERVICIOS Y CGNAT ==================== -->
+    <section id="slide-7" class="slide-view">
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Bloque 5 · Servicios de Red y Solución a CGNAT</div>
+          <h2>DHCP Local, DNS, NAT/PAT y Cómo Vencemos el CGNAT en Puno</h2>
         </div>
       </div>
 
-      <!-- Interactive CGNAT NAT-T Toggle -->
-      <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--warning)] space-y-3 text-xs">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <div class="font-bold text-sm text-[var(--warning)]">Demostración Técnica: ¿Por qué CGNAT (RFC 6598 — 100.64.0.0/10) rompe IPsec normal?</div>
-          <div class="flex gap-2">
-            <button onclick="setCgnatMode(false)" id="btnNoNatt" class="px-3 py-1 rounded-lg font-bold bg-[var(--card)] border border-[var(--border)]">Sin NAT-T (Falla ❌)</button>
-            <button onclick="setCgnatMode(true)" id="btnNatt" class="px-3 py-1 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">Con NAT-T UDP 4500 (Funciona ✅)</button>
+      <div class="grid-3 text-xs">
+        <div class="box"><div class="c-primary" style="font-weight:700">DHCP Local (RFC 2131)</div><p class="muted">Alojado en JUL-SWL3 y PUN-SWL3 (proceso DORA). Si cae MPLS, Puno sigue asignando IPs localmente sin depender de Relay.</p></div>
+        <div class="box"><div class="c-success" style="font-weight:700">DNS Corporativo (RFC 1035)</div><p class="muted">Zona local en JUL-SRV-ERP (10.10.60.10) + forwarders 1.1.1.1 / 8.8.8.8 + caché local en PUN-FW-01.</p></div>
+        <div class="box"><div class="c-warning" style="font-weight:700">NAT/PAT + Exemption (RFC 3022)</div><p class="muted">PAT Overload para salida SUNAT/Web; <strong>NAT Exemption (No-NAT)</strong> obligatorio para 10.10/16 ↔ 10.20/16.</p></div>
+      </div>
+
+      <div class="box box-warning text-xs">
+        <div class="bar-label" style="align-items:center;flex-wrap:wrap;">
+          <strong class="c-warning" style="font-size:13.5px">Demostración Técnica: ¿Por qué CGNAT (RFC 6598 — 100.64.0.0/10) rompe IPsec normal?</strong>
+          <div class="controls-group">
+            <button onclick="setCgnatMode(false)" id="btnNoNatt" class="btn">Sin NAT-T (Falla ❌)</button>
+            <button onclick="setCgnatMode(true)" id="btnNatt" class="btn btn-primary">Con NAT-T UDP 4500 (Funciona ✅)</button>
           </div>
         </div>
-        <div id="cgnatBox" class="p-3 rounded-lg bg-[var(--card)] border border-[var(--border)] font-mono text-xs space-y-2"></div>
+        <div id="cgnatBox" class="box" style="background:var(--card)"></div>
       </div>
     </section>
 
     <!-- ==================== SLIDE 8: ADMINISTRACIÓN Y MONITOREO ==================== -->
-    <section id="slide-8" class="slide-view bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
-      <div class="border-b border-[var(--border)] pb-2.5">
-        <div class="text-xs font-bold text-[var(--primary)]">BLOQUE 6 · ADMINISTRACIÓN SEGURA Y MONITOREO</div>
-        <h2 class="text-lg sm:text-2xl font-bold text-[var(--foreground)]">Gestión en VLAN 99, Zabbix Open-Source y Evaluación de Telemetría</h2>
+    <section id="slide-8" class="slide-view">
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Bloque 6 · Administración Segura y Monitoreo</div>
+          <h2>Gestión en VLAN 99, Zabbix Open-Source y Evaluación de Telemetría</h2>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
-        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
-          <div class="font-bold text-[var(--primary)]">Hardening y Gestión Remota Segura</div>
-          <ul class="list-disc list-inside space-y-1 text-[var(--foreground)]">
+      <div class="grid-2 text-xs">
+        <div class="box">
+          <div class="c-primary" style="font-weight:700">Hardening y Gestión Remota Segura</div>
+          <ul class="clean-list">
             <li>Plano de gestión aislado en <strong>VLAN 99</strong> (10.10.99.0/24 y 10.20.99.0/24).</li>
             <li>Solo <strong>SSHv2 (RFC 4251)</strong> con RSA 1024, <code>enable secret</code> y usuario <code>netadmin</code>. Telnet/HTTP apagados.</li>
             <li>Acceso externo únicamente vía <strong>SSL-VPN + MFA</strong> y respaldo semanal automático de configs.</li>
           </ul>
         </div>
-        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-1.5">
-          <div class="font-bold text-[var(--success)]">Detección Proactiva de Fallas (Costo Licencias: S/ 0)</div>
-          <ul class="list-disc list-inside space-y-1 text-[var(--foreground)]">
+        <div class="box">
+          <div class="c-success" style="font-weight:700">Detección Proactiva de Fallas (Costo Licencias: S/ 0)</div>
+          <ul class="clean-list">
             <li>Servidor <strong>Zabbix + Syslog-ng</strong> en <code>JUL-SRV-MON (10.10.60.20)</code>.</li>
             <li>Supervisa vecindades OSPF, MPLS, túnel VPN, CPU/RAM, uptime y tráfico PoE+ en ambas sedes.</li>
             <li>Alertas por Telegram/Correo ante caída de enlace, switch caído (&gt;2 min) o uso &gt;80%.</li>
@@ -650,59 +467,59 @@
         </div>
       </div>
 
-      <div class="overflow-x-auto">
-        <table class="w-full text-xs border-collapse">
-          <thead>
-            <tr class="bg-[var(--primary)] text-[var(--primary-foreground)]">
-              <th class="p-2 text-left">Tecnología</th><th class="p-2 text-left">Decisión</th><th class="p-2 text-left">Estándar</th><th class="p-2 text-left">Justificación Técnica</th>
-            </tr>
-          </thead>
-          <tbody class="divide-y divide-[var(--border)]">
-            <tr><td class="p-2 font-bold">SNMPv3</td><td class="p-2 font-bold text-[var(--success)]">INCLUIDO</td><td class="p-2 font-mono">RFC 3411–3418</td><td class="p-2">Polling cifrado (<code>authPriv</code>) cada 60 s; descarta SNMPv1/v2c por viajar en texto plano.</td></tr>
-            <tr class="bg-[var(--background)]"><td class="p-2 font-bold">Syslog</td><td class="p-2 font-bold text-[var(--success)]">INCLUIDO</td><td class="p-2 font-mono">RFC 5424</td><td class="p-2">Centraliza logs de firewall, bloqueos ACL 150/110, cambios OSPF y eventos RSTP (niveles 0–4).</td></tr>
-            <tr><td class="p-2 font-bold">Telemetría gNMI</td><td class="p-2 font-bold text-[var(--warning)]">EXCLUIDO</td><td class="p-2 font-mono">gRPC / gNMI</td><td class="p-2">Diseñada para ISPs y mega data centers (sub-segundo). Sobredimensionada para 46 usuarios.</td></tr>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tecnología</th><th>Decisión</th><th>Estándar</th><th>Justificación Técnica</th></tr></thead>
+          <tbody>
+            <tr><td><strong>SNMPv3</strong></td><td class="c-success"><strong>INCLUIDO</strong></td><td class="font-mono">RFC 3411–3418</td><td>Polling cifrado (<code>authPriv</code>) cada 60 s; descarta SNMPv1/v2c por viajar en texto plano.</td></tr>
+            <tr><td><strong>Syslog</strong></td><td class="c-success"><strong>INCLUIDO</strong></td><td class="font-mono">RFC 5424</td><td>Centraliza logs de firewall, bloqueos ACL 150/110, cambios OSPF y eventos RSTP (niveles 0–4).</td></tr>
+            <tr><td><strong>Telemetría gNMI</strong></td><td class="c-warning"><strong>EXCLUIDO</strong></td><td class="font-mono">gRPC / gNMI</td><td>Diseñada para ISPs y mega data centers (sub-segundo). Sobredimensionada para 46 usuarios.</td></tr>
           </tbody>
         </table>
       </div>
     </section>
 
-    <!-- ==================== SLIDE 9: TROUBLESHOOTING INTERACTIVO ==================== -->
-    <section id="slide-9" class="slide-view bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 sm:p-7 space-y-4">
-      <div class="border-b border-[var(--border)] pb-2.5">
-        <div class="text-xs font-bold text-[var(--primary)]">DIAGNÓSTICO POR CAPAS OSI · 5 ESCENARIOS CRÍTICOS (4 PUNTOS INDIVIDUALES)</div>
-        <h2 class="text-lg sm:text-2xl font-bold text-[var(--foreground)]">Playbook Interactivo de Troubleshooting en Vivo</h2>
+    <!-- ==================== SLIDE 9: TROUBLESHOOTING ==================== -->
+    <section id="slide-9" class="slide-view">
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Diagnóstico por Capas OSI · 5 Escenarios Críticos (4 Puntos Individuales)</div>
+          <h2>Playbook Interactivo de Troubleshooting en Vivo</h2>
+        </div>
       </div>
 
-      <div class="flex flex-wrap gap-2">
-        <button onclick="s9Show(0)" class="s9-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">1. Caída WAN</button>
-        <button onclick="s9Show(1)" class="s9-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">2. Invitados a LAN</button>
-        <button onclick="s9Show(2)" class="s9-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">3. Sin IP (DHCP)</button>
-        <button onclick="s9Show(3)" class="s9-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">4. CCTV satura red</button>
-        <button onclick="s9Show(4)" class="s9-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]">5. Switch caído</button>
+      <div class="controls-group">
+        <button onclick="s9Show(0)" class="s9-btn btn btn-primary">1. Caída WAN</button>
+        <button onclick="s9Show(1)" class="s9-btn btn">2. Invitados a LAN</button>
+        <button onclick="s9Show(2)" class="s9-btn btn">3. Sin IP (DHCP)</button>
+        <button onclick="s9Show(3)" class="s9-btn btn">4. CCTV satura red</button>
+        <button onclick="s9Show(4)" class="s9-btn btn">5. Switch caído</button>
       </div>
 
-      <div id="s9Panel" class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-3 text-xs"></div>
+      <div id="s9Panel" class="box text-xs"></div>
     </section>
 
-    <!-- ==================== SLIDE 10: CONCLUSIONES Y ESCALABILIDAD ==================== -->
-    <section id="slide-10" class="slide-view bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 sm:p-8 space-y-5">
-      <div class="border-b border-[var(--border)] pb-2.5">
-        <div class="text-xs font-bold text-[var(--primary)]">CIERRE · PERTINENCIA Y CRECIMIENTO REGIONAL</div>
-        <h2 class="text-lg sm:text-2xl font-bold text-[var(--foreground)]">Conclusiones y Hoja de Ruta de Escalabilidad</h2>
+    <!-- ==================== SLIDE 10: CONCLUSIONES ==================== -->
+    <section id="slide-10" class="slide-view">
+      <div class="slide-header">
+        <div>
+          <div class="kicker">Cierre · Pertinencia y Crecimiento Regional</div>
+          <h2>Conclusiones y Hoja de Ruta de Escalabilidad</h2>
+        </div>
       </div>
 
-      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-          <div class="text-sm font-bold text-[var(--primary)]">Cumplimiento Integral del Proyecto</div>
-          <ul class="list-disc list-inside space-y-1.5 text-[var(--foreground)] leading-relaxed">
+      <div class="grid-2 text-xs">
+        <div class="box">
+          <div class="c-primary" style="font-size:14px;font-weight:700">Cumplimiento Integral del Proyecto</div>
+          <ul class="clean-list">
             <li><strong>Soporte al Core Business:</strong> Garantiza preventa, picking WMS en racks metálicos, GRE SUNAT y control de mermas sin interrupciones.</li>
             <li><strong>Viabilidad en Puno:</strong> CAPEX S/ 28,650 y OPEX S/ 2,470/mes (ahorra ~44% anual vs. doble MPLS), sin sobredimensionar.</li>
             <li><strong>Validación real en Packet Tracer:</strong> 21 dispositivos en verde, ping 4/4 inter-sede Puno → ERP y bloqueo comprobado 0/4 en Invitados y CCTV.</li>
           </ul>
         </div>
-        <div class="p-4 rounded-xl bg-[var(--background)] border border-[var(--border)] space-y-2">
-          <div class="text-sm font-bold text-[var(--success)]">Escalabilidad Regional (Sin Rediseñar la Red)</div>
-          <ul class="list-disc list-inside space-y-1.5 text-[var(--foreground)] leading-relaxed">
+        <div class="box">
+          <div class="c-success" style="font-size:14px;font-weight:700">Escalabilidad Regional (Sin Rediseñar la Red)</div>
+          <ul class="clean-list">
             <li><strong>Nuevas sucursales (Desaguadero, Ilave, Azángaro):</strong> Se asignan bloques <code>10.30.0.0/16</code> y <code>10.40.0.0/16</code> replicando la plantilla de VLANs.</li>
             <li><strong>OSPFv2 Área 0 listo para crecer:</strong> Descubre nuevas sedes automáticamente sin configurar rutas estáticas manuales.</li>
             <li><strong>Crecimiento físico:</strong> Puertos SFP libres permiten fibra 10G y agregación LACP (802.3ad) cuando crezca el volumen.</li>
@@ -710,283 +527,14 @@
         </div>
       </div>
 
-      <div class="p-5 rounded-xl bg-[var(--primary)] text-[var(--primary-foreground)] text-center space-y-1">
-        <div class="text-lg sm:text-xl font-extrabold">MUCHAS GRACIAS — QUEDAMOS ATENTOS A SUS PREGUNTAS</div>
-        <div class="text-xs opacity-90">Entregables validados: arquitectura_distribuidora_mayorista.drawio · presentacion_redes2_distribuidora.pptx · arquitectura_distribuidora_mayorista.pkt</div>
+      <div class="banner-close">
+        <div style="font-size:20px;font-weight:800">MUCHAS GRACIAS — QUEDAMOS ATENTOS A SUS PREGUNTAS</div>
+        <div class="text-xs" style="opacity:0.9;margin-top:4px">Entregables validados: arquitectura_distribuidora_mayorista.drawio · presentacion_redes2_distribuidora.pptx · arquitectura_distribuidora_mayorista.pkt</div>
       </div>
     </section>
 
   </div>
 
-  <script>
-    // ==================== SLIDE ENGINE ====================
-    let currentSlide = 1;
-    const totalSlides = 10;
-
-    function buildDots() {
-      const wrap = document.getElementById('slideDots');
-      wrap.innerHTML = '';
-      for (let i = 1; i <= totalSlides; i++) {
-        const b = document.createElement('button');
-        b.id = 'dot-' + i;
-        b.textContent = i;
-        b.onclick = () => goSlide(i);
-        b.className = 'w-7 h-7 rounded-lg text-xs font-bold border border-[var(--border)] bg-[var(--background)] text-[var(--foreground)]';
-        wrap.appendChild(b);
-      }
-    }
-
-    function goSlide(n) {
-      currentSlide = Math.max(1, Math.min(totalSlides, n));
-      for (let i = 1; i <= totalSlides; i++) {
-        document.getElementById('slide-' + i).classList.toggle('active', i === currentSlide);
-        document.getElementById('dot-' + i).classList.toggle('dot-active', i === currentSlide);
-      }
-      document.getElementById('slideCounter').textContent = `${currentSlide} / ${totalSlides}`;
-      document.getElementById('progressBar').style.width = `${(currentSlide / totalSlides) * 100}%`;
-    }
-
-    function nextSlide() { goSlide(currentSlide + 1); }
-    function prevSlide() { goSlide(currentSlide - 1); }
-
-    document.addEventListener('keydown', (e) => {
-      if (e.target.isContentEditable) return;
-      if (e.key === 'ArrowRight' || e.key === ' ') { e.preventDefault(); nextSlide(); }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); prevSlide(); }
-    });
-
-    // ==================== 15-MIN TIMER ====================
-    let secondsLeft = 15 * 60;
-    let timerId = null;
-    function toggleTimer() {
-      const btn = document.getElementById('timerBtn');
-      if (timerId) {
-        clearInterval(timerId); timerId = null; btn.textContent = '▶ Reanudar';
-      } else {
-        btn.textContent = '⏸ Pausar';
-        timerId = setInterval(() => {
-          if (secondsLeft > 0) secondsLeft--;
-          const m = String(Math.floor(secondsLeft / 60)).padStart(2, '0');
-          const s = String(secondsLeft % 60).padStart(2, '0');
-          document.getElementById('timerDisplay').textContent = `${m}:${s}`;
-        }, 1000);
-      }
-    }
-
-    // ==================== SLIDE 3 LIVE SIMULATION ====================
-    let s3MplsDown = false;
-    let s3Anim = null;
-    function s3ToggleMpls() {
-      s3MplsDown = document.getElementById('s3MplsCut').checked;
-      document.getElementById('s3MplsTxt').textContent = s3MplsDown ? 'MPLS: CORTADO' : 'MPLS: ACTIVO';
-      document.getElementById('s3MplsTxt').className = s3MplsDown ? 'text-[var(--error)]' : 'text-[var(--success)]';
-      document.getElementById('s3-mbadge').textContent = s3MplsDown ? 'CAÍDO · Sin Hellos' : 'ACTIVO · Costo 10';
-      document.getElementById('s3-mbadge').setAttribute('fill', s3MplsDown ? 'var(--error)' : 'var(--success)');
-      document.getElementById('s3-vbadge').textContent = s3MplsDown ? 'ACTIVO · Failover 100' : 'BACKUP · Costo 100';
-      document.getElementById('s3-vbadge').setAttribute('fill', s3MplsDown ? 'var(--success)' : 'var(--muted-foreground)');
-      ['s3-ml', 's3-mr'].forEach(id => {
-        const el = document.getElementById(id);
-        el.setAttribute('stroke', s3MplsDown ? 'var(--error)' : 'var(--chart-1)');
-        if (s3MplsDown) el.setAttribute('stroke-dasharray', '4 6'); else el.removeAttribute('stroke-dasharray');
-      });
-      ['s3-vl', 's3-vr'].forEach(id => document.getElementById(id).classList.toggle('flow-active', s3MplsDown));
-    }
-
-    // ==================== SLIDE 3 DEVICE CONFIG INSPECTOR ====================
-    const s3Configs = {
-      'jul-fw': {
-        title: 'JUL-FW-01 — FortiGate 60F / Cisco 2911 (Borde Juliaca)',
-        desc: 'Firewall perimetral con IP Pública Fija (Movistar 200M). Ejecuta NAT/PAT Overload (ACL 10), bloquea salida WAN de CCTV (ACL 110), recibe el túnel Backup VPN IPsec (NAT-T UDP 4500) y propaga 0.0.0.0/0 por OSPF.',
-        cfg: `interface GigabitEthernet0/2  ! WAN Movistar IP Fija\n ip address 200.48.120.10 255.255.255.252\n ip nat outside\n ip access-group 110 out\naccess-list 110 deny ip 10.10.40.0 0.0.0.255 any  ! CCTV Sin WAN\naccess-list 110 permit ip any any\nip nat inside source list 10 interface Gi0/2 overload\nrouter ospf 1\n default-information originate`
-      },
-      'pun-fw': {
-        title: 'PUN-FW-01 — FortiGate 40F / Cisco 2911 (Borde Puno)',
-        desc: 'Firewall de borde en Puno conectado a Claro 100M + Entel 4G LTE (CGNAT 100.64/10). Actúa como INICIADOR del túnel IPsec con NAT-T UDP 4500 hacia Juliaca, aplica NAT/PAT local hacia SUNAT y bloquea CCTV.',
-        cfg: `interface Tunnel0  ! Backup VPN IPsec (NAT-T UDP 4500)\n ip address 172.16.255.2 255.255.255.252\n ip ospf cost 100  ! Backup automático si cae MPLS (Costo 10)\naccess-list 110 deny ip 10.20.40.0 0.0.0.255 any\naccess-list 110 permit ip any any\nip nat inside source list 10 interface Gi0/2 overload`
-      },
-      'jul-core': {
-        title: 'JUL-SWL3-CORE-01 — Switch Capa 3 (Cisco CBS350 / 3560-24PS)',
-        desc: 'Núcleo L3 de Juliaca: enruta entre las 7 VLANs por hardware mediante SVIs (.1), entrega IPs por DHCP local, es Root Bridge de RSTP (802.1w) y bloquea a los Invitados con ACL 150 en Vlan50 in.',
-        cfg: `ip routing\ninterface Vlan50  ! Invitados / Transportistas\n ip address 10.10.50.1 255.255.255.0\n ip access-group 150 in\naccess-list 150 deny ip 10.10.50.0 0.0.0.255 10.10.0.0 0.0.255.255\naccess-list 150 deny ip 10.10.50.0 0.0.0.255 10.20.0.0 0.0.255.255\naccess-list 150 permit ip 10.10.50.0 0.0.0.255 any\nspanning-tree vlan 10,20,30,40,50,60,99 root primary`
-      },
-      'pun-core': {
-        title: 'PUN-SWL3-01 — Switch Capa 3 Sucursal Puno',
-        desc: 'Núcleo L3 de Puno: aloja SVIs 10.20.{10..99}.1/24, DHCP local autónomo (Puno sigue facturando si cae la WAN), OSPF Área 0 y ACL 150 para aislar transportistas.',
-        cfg: `ip routing\nip dhcp excluded-address 10.20.20.1 10.20.20.49\nip dhcp pool PUN-VENTAS\n network 10.20.20.0 255.255.255.0\n default-router 10.20.20.1\n dns-server 10.10.60.10\nrouter ospf 1\n passive-interface Vlan20\n network 10.20.0.0 0.0.255.255 area 0`
-      },
-      'jul-acc': {
-        title: 'Switches de Acceso L2 PoE+ (TL-SG2428P / Cisco 2960-24TT)',
-        desc: 'Conectan PCs, cámaras CCTV y APs Wi-Fi 6 con PoE+ (IEEE 802.3at). Protegidos con Rapid-PVST+ (802.1w), PortFast, BPDU Guard, Port-Security (máx. 2 MAC sticky) y gestión exclusiva en VLAN 99 por SSHv2.',
-        cfg: `spanning-tree mode rapid-pvst\ninterface GigabitEthernet0/1\n switchport mode trunk\n switchport trunk allowed vlan 10,20,30,40,50,99\ninterface FastEthernet0/2\n switchport mode access\n switchport access vlan 20\n spanning-tree portfast\n spanning-tree bpduguard enable\n switchport port-security maximum 2\n switchport port-security mac-address sticky`
-      },
-      'mpls': {
-        title: 'Nube MPLS L3 VPN — Enlace Principal (50 Mbps Simétrico)',
-        desc: 'Ruta principal entre Juliaca y Puno (45 km PE-3S, Movistar / Optical Networks). Ofrece QoS y SLA garantizados para ERP/WMS y GRE SUNAT con Costo OSPF = 10 y SIN NAT (NAT Exemption).',
-        cfg: `! Enlaces de tránsito /30 hacia CPE MPLS:\n! Juliaca: 172.16.0.4/30 (Core .5 ↔ CPE .6)\n! Puno:    172.16.0.8/30 (Core .9 ↔ CPE .10)\ninterface GigabitEthernet0/0\n ip ospf cost 10  ! Ruta preferida en OSPF Área 0\n! Verificación: show ip ospf neighbor → State: FULL`
-      },
-      'vpn': {
-        title: 'Respaldo VPN IPsec IKEv2 + CGNAT NAT-T (UDP 4500)',
-        desc: 'Si MPLS cae, OSPF activa en <10 s el túnel VTI 172.16.255.0/30 (Costo 100) cifrado con AES-256/SHA-256. Como el 4G/LTE de Puno tiene CGNAT (100.64.0.0/10), Puno inicia el túnel usando NAT-T UDP 4500 hacia la IP fija de Juliaca.',
-        cfg: `! Fase 1: IKEv2 (UDP 500) + Detección CGNAT\n! Fase 2: ESP AES-256 / SHA-256 envuelto en UDP 4500 (RFC 3947)\n! NAT Exemption: NO-NAT para 10.10.0.0/16 ↔ 10.20.0.0/16\n! Dead Peer Detection (DPD): 10 s → failover automático`
-      },
-      'erp': {
-        title: 'Data Center Juliaca — VLAN 60 (10.10.60.0/24)',
-        desc: 'Aloja JUL-SRV-ERP-01 (10.10.60.10: ERP/WMS + Preventa + DNS interno RFC 1035) y JUL-SRV-MON-01 (10.10.60.20: Zabbix open-source SNMPv3 authPriv + Syslog RFC 5424).',
-        cfg: `! JUL-SRV-ERP-01: 10.10.60.10/24 (GW 10.10.60.1)\n!   Puertos permitidos desde V20/V30: TCP 443, 8080, UDP 53\n! JUL-SRV-MON-01: 10.10.60.20/24\n!   SNMPv3 UDP 161/162 (authPriv) + Syslog UDP 514`
-      },
-      'wifi': {
-        title: 'Access Points Wi-Fi 6 (IEEE 802.11ax — EAP610)',
-        desc: '3 APs en Juliaca y 2 en Puno alimentados por PoE+. Diseñados para atravesar pasillos con racks metálicos y bebidas (Picking WMS VLAN 30) y aislar a transportistas/visitantes (VLAN 50 + Client Isolation).',
-        cfg: `! Puerto Switch hacia AP: Trunk IEEE 802.1Q (PoE+ 802.3at)\n! SSID "WMS-ALMACEN"     → VLAN 30 (WPA3, solo ERP)\n! SSID "TRANSPORTISTAS"  → VLAN 50 (Client Isolation + ACL 150)\n! Gestión APs            → VLAN 99 (.21, .22, .23)`
-      },
-      'cctv': {
-        title: 'CCTV Control de Mermas — VLAN 40 (Sin Salida WAN)',
-        desc: '12 cámaras IP PoE+ en Juliaca y 6 en Puno + NVR local (.40.10). El video se graba localmente en Capa 2 con compresión H.265 sin saturar el firewall ni exponerse a Internet (bloqueado por ACL 110).',
-        cfg: `! VLAN 40: 10.10.40.0/24 (JUL) y 10.20.40.0/24 (PUN)\n! NVR Local: 10.X.40.10 (Estático)\n! ACL 110 en FW: deny ip 10.X.40.0 0.0.0.255 any\n! Resultado validado en .pkt: ping 203.0.113.10 → 0/4 (BLOQUEADO)`
-      },
-      'ospf': {
-        title: 'OSPFv2 Área 0 (RFC 2328) + Hardening SSHv2 (RFC 4251)',
-        desc: 'Enrutamiento dinámico en Área 0 con convergencia <10 s (MPLS Costo 10 → VPN Costo 100) y gestión segura exclusivamente por SSHv2 + SSL-VPN con MFA en VLAN 99.',
-        cfg: `ip ssh version 2\nline vty 0 15\n login local\n transport input ssh  ! Telnet TCP 23 prohibido\nrouter ospf 1\n passive-interface default\n no passive-interface Gi0/0`
-      },
-      'jul-cpe-inet': {
-        title: 'JUL-CPE-INET — Fibra Empresarial Movistar 200 Mbps',
-        desc: 'Enlace principal de Internet en Juliaca con IP Pública Fija (200.48.120.10/30). Permite salida a SUNAT/Web y actúa como punto de recepción fijo para el túnel VPN iniciado desde Puno (CGNAT).',
-        cfg: `! IP Pública Fija WAN1 Juliaca: 200.48.120.10/30\n! Respaldo WAN2 Juliaca: Claro/Entel 100 Mbps (Failover SD-WAN)\n! OPEX WAN Total ambas sedes: S/ 2,470/mes (ahorra 44% vs doble MPLS)`
-      }
-    };
-
-    function s3Inspect(key) {
-      const d = s3Configs[key];
-      if (!d) return;
-      document.getElementById('s3Narration').innerHTML = `<div class="font-bold text-[var(--primary)]">${d.title}</div><div class="text-[var(--foreground)] leading-relaxed">${d.desc}</div>`;
-      document.getElementById('s3ConfigTitle').textContent = 'Configuración Aplicada — ' + d.title.split('—')[0].trim();
-      document.getElementById('s3ConfigCode').textContent = d.cfg;
-    }
-
-    function s3Play(mode) {
-      if (s3Anim) clearInterval(s3Anim);
-      const dot = document.getElementById('s3Dot');
-      const xmk = document.getElementById('s3X');
-      const nar = document.getElementById('s3Narration');
-      const cfgT = document.getElementById('s3ConfigTitle');
-      const cfgC = document.getElementById('s3ConfigCode');
-      xmk.setAttribute('opacity', '0');
-
-      let pts = [], col = 'var(--chart-1)', blocked = false, msg = '', ctitle = '', ccode = '';
-      if (mode === 'erp' && !s3MplsDown) {
-        pts = [[676, 463], [800, 372], [800, 292], [800, 62], [560, 62], [320, 62], [320, 292], [446, 290]];
-        col = 'var(--chart-1)';
-        msg = '<div class="font-bold text-[var(--success)]">✅ Ruta Principal MPLS (Costo OSPF 10) — Ping .pkt: 4/4 OK</div><div>PUN-PC-VENTAS (10.20.20.10) → PUN-SW-ACC → PUN-SWL3 → CPE-MPLS → Nube MPLS 50M (QoS/SLA, sin NAT) → JUL-SWL3 → ERP/WMS (10.10.60.10).</div>';
-        ctitle = 'Configuración Activa: OSPF Área 0 + MPLS (Sin NAT)';
-        ccode = `PUN-SWL3-01# show ip route 10.10.60.0\nO 10.10.60.0/24 [110/12] via 172.16.0.10, Gi0/0 (MPLS Cost 10)\n! NAT Exemption activo: IP origen 10.20.20.10 llega intacta al ERP`;
-      } else if (mode === 'erp' && s3MplsDown) {
-        pts = [[676, 463], [800, 372], [800, 292], [980, 210], [980, 116], [560, 116], [140, 116], [140, 210], [320, 292], [446, 290]];
-        col = 'var(--chart-4)';
-        msg = '<div class="font-bold text-[var(--success)]">✅ Failover Automático OSPF (&lt;10 s) — VPN IPsec + CGNAT NAT-T</div><div>Al caer MPLS, OSPF activa <strong>VPN IPsec (Costo 100, AES-256)</strong>. PUN-FW-01 inicia el túnel con <strong>NAT-T UDP 4500</strong> atravesando CGNAT hacia la IP fija de Juliaca → ERP operativo sin cortes.</div>';
-        ctitle = 'Configuración Activa: Failover OSPF → VPN IPsec (NAT-T 4500)';
-        ccode = `PUN-FW-01# show ip ospf neighbor\n10.10.0.1  FULL  172.16.255.1  Tunnel0 (Costo 100)\n! Encapsulación: [IP ISP] → [UDP 4500 NAT-T] → [ESP AES-256] → [ERP]`;
-      } else if (mode === 'sunat') {
-        pts = [[676, 463], [800, 372], [800, 292], [980, 210], [980, 62], [560, 116]];
-        col = 'var(--success)';
-        msg = '<div class="font-bold text-[var(--success)]">✅ Salida Directa SUNAT / GRE (NAT/PAT RFC 3022) — Ping .pkt: 4/4 OK</div><div>PUN-PC-VENTAS sale por su fibra local (Claro 100M) haciendo PAT en PUN-FW-01 sin consumir ancho de banda MPLS.</div>';
-        ctitle = 'Configuración Activa: NAT / PAT Overload (PUN-FW-01)';
-        ccode = `PUN-FW-01(config)# ip nat inside source list 10 interface Gi0/2 overload\nPUN-FW-01# show ip nat translations\nInside Local: 10.20.20.10:51234 → Inside Global: 190.119.64.138:51234`;
-      } else if (mode === 'inv') {
-        pts = [[249, 463], [195, 372], [320, 292]];
-        col = 'var(--error)'; blocked = true;
-        msg = '<div class="font-bold text-[var(--error)]">🛑 Bloqueado por ACL 150 (Vlan50 in) — Ping .pkt: 0/4</div><div>Transportista/Invitado (10.10.50.10) intenta alcanzar ERP (10.10.60.10) → descartado en JUL-SWL3-CORE-01 y registrado en Syslog (10.10.60.20).</div>';
-        ctitle = 'Configuración Activa: ACL 150 (JUL-SWL3-CORE-01)';
-        ccode = `interface Vlan50\n ip access-group 150 in\naccess-list 150 deny ip 10.10.50.0 0.0.0.255 10.10.0.0 0.0.255.255 (MATCH!)\naccess-list 150 permit ip 10.10.50.0 0.0.0.255 any`;
-      } else if (mode === 'cctv') {
-        pts = [[97, 463], [195, 372], [320, 292], [140, 210]];
-        col = 'var(--error)'; blocked = true;
-        msg = '<div class="font-bold text-[var(--error)]">🛑 Bloqueado por ACL 110 (JUL-FW-01) — Ping .pkt: 0/4</div><div>Cámara CCTV (10.10.40.10) intenta salir a Internet → bloqueada en el Firewall perimetral. El video permanece aislado en Capa 2.</div>';
-        ctitle = 'Configuración Activa: ACL 110 (JUL-FW-01)';
-        ccode = `interface GigabitEthernet0/2\n ip access-group 110 out\naccess-list 110 deny ip 10.10.40.0 0.0.0.255 any (MATCH!)\naccess-list 110 permit ip any any`;
-      }
-
-      dot.setAttribute('fill', col);
-      dot.setAttribute('opacity', '1');
-      nar.innerHTML = msg;
-      cfgT.textContent = ctitle;
-      cfgC.textContent = ccode;
-      let idx = 0;
-      function step() {
-        if (idx >= pts.length) {
-          clearInterval(s3Anim);
-          if (blocked) {
-            const [lx, ly] = pts[pts.length - 1];
-            xmk.setAttribute('x', lx); xmk.setAttribute('y', ly + 8); xmk.setAttribute('opacity', '1');
-            dot.setAttribute('opacity', '0');
-          }
-          return;
-        }
-        dot.setAttribute('cx', pts[idx][0]); dot.setAttribute('cy', pts[idx][1]);
-        idx++;
-      }
-      step();
-      s3Anim = setInterval(step, 620);
-    }
-
-    // ==================== SLIDE 6 ACL TESTER ====================
-    function s6Test(k) {
-      const el = document.getElementById('s6Result');
-      if (k === 'inv') {
-        el.innerHTML = '<strong class="text-[var(--error)]">🛑 BLOQUEADO (0/4 en Packet Tracer):</strong> <code>ACL 150</code> en <code>Vlan50 in</code> → <code>deny ip 10.10.50.0 0.0.0.255 10.10.0.0 0.0.255.255</code>. Los transportistas/invitados solo salen a Internet.';
-      } else if (k === 'cctv') {
-        el.innerHTML = '<strong class="text-[var(--error)]">🛑 BLOQUEADO (0/4 en Packet Tracer):</strong> <code>ACL 110</code> en <code>JUL-FW-01</code> → <code>deny ip 10.10.40.0 0.0.0.255 any</code>. Las 18 cámaras graban localmente en L2 sin exponerse a Internet.';
-      } else {
-        el.innerHTML = '<strong class="text-[var(--success)]">✅ PERMITIDO (4/4 en Packet Tracer):</strong> <code>PUN-PC-VENTAS (10.20.20.10)</code> → <code>JUL-SRV-ERP (10.10.60.10)</code> TCP 443/8080 por MPLS/OSPF sin NAT.';
-      }
-    }
-
-    // ==================== SLIDE 7 CGNAT TOGGLE ====================
-    function setCgnatMode(withNatt) {
-      const box = document.getElementById('cgnatBox');
-      document.getElementById('btnNatt').className = withNatt ? 'px-3 py-1 rounded-lg font-bold bg-[var(--primary)] text-[var(--primary-foreground)]' : 'px-3 py-1 rounded-lg font-bold bg-[var(--card)] border border-[var(--border)]';
-      document.getElementById('btnNoNatt').className = !withNatt ? 'px-3 py-1 rounded-lg font-bold bg-[var(--error)] text-white' : 'px-3 py-1 rounded-lg font-bold bg-[var(--card)] border border-[var(--border)]';
-      if (!withNatt) {
-        box.innerHTML = `
-          <div class="text-[var(--error)] font-bold">❌ SIN NAT-T: [IP Pública ISP] → [ESP (Protocolo IP 50 — ¡SIN PUERTOS!)] → [Datos ERP Cifrados]</div>
-          <div class="font-sans text-[var(--foreground)]">El router CGNAT del ISP en Puno (100.64.0.0/10) necesita números de puerto TCP/UDP para devolver respuestas. Al ver ESP sin puertos, <strong>descarta el paquete y el túnel VPN falla</strong>.</div>
-        `;
-      } else {
-        box.innerHTML = `
-          <div class="text-[var(--success)] font-bold">✅ CON NAT-T (RFC 3947): [IP Pública ISP] → [UDP Puerto 4500] → [ESP] → [Datos ERP Cifrados AES-256]</div>
-          <div class="font-sans text-[var(--foreground)]"><strong>Solución adoptada:</strong> Solo Juliaca paga IP Pública Fija (200.48.120.10). <strong>Puno siempre inicia</strong> la conexión saliente envolviendo ESP en <strong>UDP 4500</strong>, atravesando el CGNAT de Entel/Claro sin problemas.</div>
-        `;
-      }
-    }
-
-    // ==================== SLIDE 9 TROUBLESHOOTING ====================
-    const s9Cases = [
-      { t: '1. Pérdida del enlace WAN entre Juliaca y Puno', osi: 'Capa 1 (LEDs CPE MPLS) → Capa 3 (show ip ospf neighbor / show ip route) → VPN IPsec (UDP 500/4500 + NAT Exemption).', cmd: 'JUL-FW-01# show ip ospf neighbor  |  ping 10.10.60.10 (desde Puno)', fix: 'Validar convergencia automática OSPF hacia Túnel VPN Backup (Costo 100, VTI 172.16.255.0/30) y abrir ticket al operador MPLS.' },
-      { t: '2. Invitados / Transportistas acceden a recursos internos', osi: 'Capa 2 (SSID mapeado a VLAN 50 en AP + puerto Trunk 802.1Q) → Capa 3/4 (Orden secuencial Top-Down en ACL 150).', cmd: 'JUL-SWL3-CORE-01# show access-lists 150  (verificar contador matches en DENY)', fix: 'Colocar DENY VLAN 50 → 10.10/16 y 10.20/16 ANTES del PERMIT any hacia WAN; activar Client Isolation y comprobar bloqueo 0/4.' },
-      { t: '3. Equipos no obtienen dirección IP (APIPA 169.254.x.x)', osi: 'Capa 1/2 (puerto en VLAN correcta con show vlan brief) → Seguridad L2 (DHCP Snooping: uplink debe ser trusted) → Pool DHCP.', cmd: 'JUL-SWL3-CORE-01# show ip dhcp pool  |  PC> ipconfig /renew', fix: 'Marcar puerto uplink como ip dhcp snooping trust, verificar espacio libre en el pool y confirmar entrega de IP/GW/DNS.' },
-      { t: '4. Cámaras CCTV saturan la red', osi: 'Monitoreo (gráficos de interfaz en Zabbix SNMPv3) → Segmentación L2 (cámaras y NVR juntos en VLAN 40) → QoS WAN.', cmd: 'Zabbix (10.10.60.20) → Alerta interfaz >80%  |  show vlan id 40', fix: 'Asegurar grabación local en Capa 2 (sin subir al firewall), activar compresión H.265 / sub-stream remoto y QoS priorizando ERP/GRE.' },
-      { t: '5. Un Switch deja de responder', osi: 'Capa 1 (Energía eléctrica y estado de UPS) → Gestión VLAN 99 (ping/SSH 10.10.99.11) → Forense en Zabbix/Syslog.', cmd: 'ping 10.10.99.11  |  show interfaces status err-disabled', fix: 'Revisar último uptime SNMP y logs Syslog (10.10.60.20) para identificar corte eléctrico, bucle RSTP (802.1w) o err-disable por Port-Security.' }
-    ];
-
-    function s9Show(i) {
-      document.querySelectorAll('.s9-btn').forEach((b, idx) => {
-        b.className = idx === i
-          ? 's9-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--primary)] text-[var(--primary-foreground)]'
-          : 's9-btn px-3 py-1.5 rounded-lg text-xs font-bold bg-[var(--secondary)] text-[var(--secondary-foreground)] border border-[var(--border)]';
-      });
-      const c = s9Cases[i];
-      document.getElementById('s9Panel').innerHTML = `
-        <div class="text-sm font-bold text-[var(--primary)]">${c.t}</div>
-        <div><strong>Diagnóstico ordenado (OSI):</strong> ${c.osi}</div>
-        <div class="font-mono p-2.5 rounded-lg bg-[var(--card)] border border-[var(--border)] text-[var(--foreground)]">${c.cmd}</div>
-        <div><strong class="text-[var(--success)]">Acción Correctiva y Verificación:</strong> ${c.fix}</div>
-      `;
-    }
-
-    buildDots();
-    goSlide(1);
-    setCgnatMode(true);
-    s9Show(0);
-  </script>
+  <script src="./app.js"></script>
 </body>
 </html>
